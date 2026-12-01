@@ -15,6 +15,8 @@ ZONE_STARTS = FRONT_LENGTH + np.arange(11) * ZONE_PITCH
 ZONE_ENDS = ZONE_STARTS + ZONE_LENGTH
 TOTAL_LENGTH = ZONE_ENDS[-1] + FRONT_LENGTH
 BASE_SETTINGS = np.array([175.] * 5 + [195., 235.] + [255.] * 2 + [25.] * 2)
+_AMBIENT_POSITIONS = np.r_[0.0, np.column_stack((ZONE_STARTS, ZONE_ENDS)).ravel(), TOTAL_LENGTH]
+_RATE_BREAKS = np.r_[FRONT_LENGTH, ZONE_STARTS[[5, 7, 9, 10]]]
 
 
 def zone_at(x: float) -> int:
@@ -29,36 +31,26 @@ def zone_at(x: float) -> int:
     return 12
 
 
+def _ambient_profile(positions: np.ndarray | float, settings: np.ndarray) -> np.ndarray:
+    temperatures = np.r_[25.0, np.repeat(settings, 2), 25.0]
+    profile = np.interp(positions, _AMBIENT_POSITIONS, temperatures)
+    # 热区与第一冷却区的间隙保留热区设定值，到冷却区入口才切换。
+    hot_gap = (positions > ZONE_ENDS[8]) & (positions < ZONE_STARTS[9])
+    return np.where(hot_gap, settings[8], profile)
+
+
 def ambient(x: float, settings: np.ndarray) -> float:
-    """温区内取设定值；间隙和炉前/后区域作相邻温度线性插值。"""
+    """分段环境温度，保留炉体范围外的线性外推。"""
     settings = np.asarray(settings, dtype=float)
-    if x < FRONT_LENGTH:
+    if x < 0:
         return 25.0 + (settings[0] - 25.0) * x / FRONT_LENGTH
-    if x > ZONE_ENDS[-1]:
+    if x > TOTAL_LENGTH:
         return settings[-1] + (25.0 - settings[-1]) * (x - ZONE_ENDS[-1]) / FRONT_LENGTH
-    for i, (start, end) in enumerate(zip(ZONE_STARTS, ZONE_ENDS)):
-        if start <= x <= end:
-            return float(settings[i])
-        if i < 10 and end < x < ZONE_STARTS[i + 1]:
-            if i == 8:
-                return float(settings[i])  # 热区至冷区：冷区入口才切换环境，避免提前冷却
-            ratio = (x - end) / GAP_LENGTH
-            return float(settings[i] + ratio * (settings[i + 1] - settings[i]))
-    return 25.0
+    return float(_ambient_profile(x, settings))
 
 
 def rate_group(x: float) -> int:
-    if x < FRONT_LENGTH:
-        return 0  # 炉前
-    if x < ZONE_STARTS[5]:
-        return 1  # 小温区1~5
-    if x < ZONE_STARTS[7]:
-        return 2  # 小温区6~7
-    if x < ZONE_STARTS[9]:
-        return 3  # 小温区8~9
-    if x < ZONE_STARTS[10]:
-        return 4  # 小温区10
-    return 5      # 小温区11及炉后
+    return int(np.searchsorted(_RATE_BREAKS, x, side="right"))
 
 
 @dataclass
@@ -74,12 +66,12 @@ class FurnaceModel:
         temperatures = np.empty(len(times))
         positions = times * speed_cm_s
         temperatures[0] = 25.0
-        rates = np.asarray(self.rates, dtype=float)
-        for i in range(1, len(times)):
-            x = positions[i - 1]
-            k = rates[rate_group(x)]
-            environment = ambient(x, settings)
-            decay = np.exp(-k * step)
+        sample_positions = positions[:-1]
+        settings = np.asarray(settings, dtype=float)
+        environments = _ambient_profile(sample_positions, settings)
+        rate_groups = np.searchsorted(_RATE_BREAKS, sample_positions, side="right")
+        decays = np.exp(-np.asarray(self.rates, dtype=float) * step)[rate_groups]
+        for i, (environment, decay) in enumerate(zip(environments, decays, strict=True), start=1):
             temperatures[i] = environment + (temperatures[i - 1] - environment) * decay
         return pd.DataFrame({"time_s": times, "position_cm": positions, "temperature_C": temperatures})
 

@@ -2,10 +2,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from modeling_lab.benchmark_solvers import CUMCM2009ASolver
-from modeling_lab.furnace import fit_furnace, read_calibration_data
+from modeling_lab.furnace import BASE_SETTINGS, ZONE_ENDS, ZONE_STARTS, ambient, fit_furnace, rate_group, read_calibration_data
 from modeling_lab.utils import read_json, write_json
 
 
@@ -35,3 +36,13 @@ def test_2020a_calibration_uses_the_tracked_workbook():
     _, metrics = fit_furnace(data)
     assert metrics["optimizer_success"]
     assert metrics["RMSE_C"] == pytest.approx(1.93554, abs=0.0001)
+
+
+def test_furnace_profile_switches_at_the_cooling_zone_entry():
+    entry = ZONE_STARTS[9]
+    just_before = np.nextafter(entry, -np.inf)
+    assert ambient(ZONE_ENDS[8], BASE_SETTINGS) == 255
+    assert ambient(just_before, BASE_SETTINGS) == 255
+    assert ambient(entry, BASE_SETTINGS) == 25
+    assert rate_group(just_before) == 3
+    assert rate_group(entry) == 4
