@@ -1,0 +1,15 @@
+# 日销量预测回测
+
+给定一段按日期排列的日销量数据，在每个预测日结束时用已知销量预测接下来七天。用这个可复现的基线检验候选模型和提示词要求的输出。
+
+使用 Python 3.10 及以上版本，从仓库根目录运行。
+
+```sh
+python -B -m benchmarking.backtest benchmarking/fixtures/daily_sales.csv \
+  --first-cutoff 2024-01-14 --last-cutoff 2024-01-21
+python -B -m unittest discover -s benchmarking/tests -v
+```
+
+测试数据为人工构造的 28 天销量，包含周内波动和逐周增长。替换为自己的 CSV 时，使用 `date,value` 表头、`YYYY-MM-DD` 日期和非负销量。每天需要一行，确认为零销量的日期填 0。
+
+回测每天向前移动一次预测截止日，截止日当天的数据可用于预测。默认评估接下来的 7 天，基线将截止日当天的值用于每个预测目标。每个截止日和预测天数的组合计入一次。MAE 是平均绝对误差，单位与原始销量一致。WAPE 是绝对误差之和除以实测销量之和，实测销量合计为 0 时输出 `null`。

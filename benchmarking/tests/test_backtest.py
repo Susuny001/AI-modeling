@@ -1,0 +1,60 @@
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+from benchmarking.backtest import Observation, evaluate, read_daily
+
+
+class ReadDailyTests(unittest.TestCase):
+    def read_csv(self, content: str) -> list[Observation]:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "values.csv"
+            path.write_text(content, encoding="utf-8")
+            return read_daily(path)
+
+    def test_reads_zero_on_a_leap_day(self):
+        self.assertEqual(
+            self.read_csv("date,value\n2024-02-28,4.2\n2024-02-29,0\n2024-03-01,2\n"),
+            [
+                Observation(date(2024, 2, 28), 4.2),
+                Observation(date(2024, 2, 29), 0),
+                Observation(date(2024, 3, 1), 2),
+            ],
+        )
+
+    def test_rejects_missing_or_duplicate_days(self):
+        for second_day in ("2024-01-01", "2024-01-03"):
+            with self.subTest(second_day=second_day):
+                with self.assertRaisesRegex(ValueError, "consecutive"):
+                    self.read_csv(f"date,value\n2024-01-01,0\n{second_day},5\n")
+
+    def test_rejects_invalid_sales(self):
+        for value in ("-1", "nan", "inf", ""):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    self.read_csv(f"date,value\n2024-01-01,{value}\n")
+
+
+class EvaluateTests(unittest.TestCase):
+    def setUp(self):
+        self.sales = [Observation(date(2024, 1, day), value) for day, value in enumerate(
+            (2, 5, 8, 3), start=1
+        )]
+
+    def test_metrics_over_two_cutoffs(self):
+        results = evaluate(self.sales, date(2024, 1, 1), date(2024, 1, 2), 2)
+        self.assertEqual(results["windows"], 2)
+        self.assertEqual(results["predictions"], 4)
+        self.assertEqual(results["mae"], 14 / 4)
+        self.assertEqual(results["wape"], 14 / 24)
+
+    def test_zero_actuals_leave_wape_undefined(self):
+        sales = [Observation(date(2024, 1, 1), 3), Observation(date(2024, 1, 2), 0)]
+        results = evaluate(sales, sales[0].day, sales[0].day, 1)
+        self.assertEqual(results["mae"], 3)
+        self.assertIsNone(results["wape"])
+
+    def test_rejects_incomplete_evaluation_window(self):
+        with self.assertRaisesRegex(ValueError, "full horizon"):
+            evaluate(self.sales, date(2024, 1, 2), date(2024, 1, 3), 2)
