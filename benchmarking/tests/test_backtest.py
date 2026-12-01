@@ -38,9 +38,10 @@ class ReadDailyTests(unittest.TestCase):
 
 class EvaluateTests(unittest.TestCase):
     def setUp(self):
-        self.sales = [Observation(date(2024, 1, day), value) for day, value in enumerate(
-            (2, 5, 8, 3), start=1
-        )]
+        self.sales = [
+            Observation(date(2024, 1, day), value)
+            for day, value in enumerate((2, 5, 8, 3), start=1)
+        ]
 
     def test_metrics_over_two_cutoffs(self):
         results = evaluate(self.sales, date(2024, 1, 1), date(2024, 1, 2), 2)
@@ -58,3 +59,24 @@ class EvaluateTests(unittest.TestCase):
     def test_rejects_incomplete_evaluation_window(self):
         with self.assertRaisesRegex(ValueError, "full horizon"):
             evaluate(self.sales, date(2024, 1, 2), date(2024, 1, 3), 2)
+
+    def test_weekday_uses_only_history_for_forecasts_beyond_seven_days(self):
+        history = (1, 2, 3, 4, 5, 6, 7)
+        future = (8, 2, 3, 4, 5, 6, 7, 9)
+        sales = [
+            Observation(date(2024, 1, day), value)
+            for day, value in enumerate(history + future, start=1)
+        ]
+        results = evaluate(sales, sales[6].day, sales[6].day, 8, method="weekday")
+        self.assertEqual(results["mae"], (7 + 8) / 8)
+
+    def test_mean7_excludes_cutoff_future(self):
+        sales = [Observation(date(2024, 1, day), day) for day in range(1, 11)]
+        results = evaluate(sales, sales[7].day, sales[7].day, 2, method="mean7")
+        self.assertEqual(results["mae"], 4.5)
+
+    def test_weekly_methods_require_seven_days_of_history(self):
+        for method in ("weekday", "mean7"):
+            with self.subTest(method=method):
+                with self.assertRaisesRegex(ValueError, "requires 7 observations"):
+                    evaluate(self.sales, self.sales[1].day, self.sales[1].day, 1, method=method)

@@ -7,6 +7,10 @@ from dataclasses import dataclass
 from datetime import date
 from math import fsum, isfinite
 from pathlib import Path
+from statistics import fmean
+
+
+LOOKBACK = {"last": 1, "weekday": 7, "mean7": 7}
 
 
 @dataclass(frozen=True)
@@ -46,28 +50,44 @@ def read_daily(path: Path) -> list[Observation]:
     return observations
 
 
+def forecast(history: list[float], horizon: int, method: str) -> list[float]:
+    """Predict using only the observations supplied up to the cutoff."""
+    if method == "weekday":
+        return [history[lead % 7] for lead in range(horizon)]
+    prediction = fmean(history) if method == "mean7" else history[-1]
+    return [prediction] * horizon
+
+
 def evaluate(
     observations: list[Observation],
     first_cutoff: date,
     last_cutoff: date,
     horizon: int,
+    method: str = "last",
 ) -> dict[str, int | float | None]:
-    """Evaluate a last-observation forecast on consecutive daily observations."""
+    """Evaluate a forecast method on consecutive daily observations."""
     if horizon < 1:
         raise ValueError("horizon must be at least one day")
     if not observations:
         raise ValueError("at least one observation is required")
+    if method not in LOOKBACK:
+        raise ValueError(f"unknown forecasting method: {method}")
     start = (first_cutoff - observations[0].day).days
     end = (last_cutoff - observations[0].day).days
     if not 0 <= start <= end < len(observations) - horizon:
         raise ValueError("cutoffs must be ordered and leave a full horizon in the data")
+    lookback = LOOKBACK[method]
+    if start < lookback - 1:
+        raise ValueError(f"{method} requires {lookback} observations by the first cutoff")
 
+    values = [row.value for row in observations]
     errors = []
     actuals = []
     for cutoff in range(start, end + 1):
-        prediction = observations[cutoff].value
-        for lead in range(1, horizon + 1):
-            actual = observations[cutoff + lead].value
+        history = values[cutoff + 1 - lookback:cutoff + 1]
+        predictions = forecast(history, horizon, method)
+        future = values[cutoff + 1:cutoff + 1 + horizon]
+        for actual, prediction in zip(future, predictions, strict=True):
             actuals.append(actual)
             errors.append(abs(actual - prediction))
     total_error = fsum(errors)
@@ -86,9 +106,17 @@ def main() -> None:
     parser.add_argument("--first-cutoff", required=True, type=parse_day)
     parser.add_argument("--last-cutoff", required=True, type=parse_day)
     parser.add_argument("--horizon", type=int, default=7)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--method", choices=LOOKBACK, default="last")
+    selection.add_argument("--compare", action="store_true", help="compare all methods on the same dates")
     args = parser.parse_args()
     try:
-        results = evaluate(read_daily(args.csv), args.first_cutoff, args.last_cutoff, args.horizon)
+        observations = read_daily(args.csv)
+        window = (observations, args.first_cutoff, args.last_cutoff, args.horizon)
+        if args.compare:
+            results = {method: evaluate(*window, method=method) for method in LOOKBACK}
+        else:
+            results = evaluate(*window, method=args.method)
     except (OSError, ValueError, OverflowError, csv.Error) as error:
         parser.error(str(error))
     print(json.dumps(results, indent=2, allow_nan=False))
