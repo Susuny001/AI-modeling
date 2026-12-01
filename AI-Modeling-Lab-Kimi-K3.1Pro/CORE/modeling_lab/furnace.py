@@ -122,6 +122,19 @@ def _crossings(times: np.ndarray, values: np.ndarray, level: float) -> list[floa
     return result
 
 
+def _above_threshold(times: np.ndarray, values: np.ndarray, level: float) -> tuple[np.ndarray, np.ndarray]:
+    """Duration and excess area per segment of a piecewise-linear curve."""
+    offsets = values - level
+    left, right = offsets[:-1], offsets[1:]
+    above = offsets > 0
+    crossing = above[:-1] ^ above[1:]
+    durations = np.diff(times)
+    durations[~(above[:-1] | above[1:])] = 0.0
+    excess = np.maximum(left, 0) + np.maximum(right, 0)
+    durations[crossing] *= excess[crossing] / np.abs(right[crossing] - left[crossing])
+    return durations, durations * excess / 2
+
+
 def curve_metrics(curve: pd.DataFrame) -> dict[str, float | bool | list[float]]:
     t = curve.time_s.to_numpy(float)
     temp = curve.temperature_C.to_numpy(float)
@@ -132,10 +145,13 @@ def curve_metrics(curve: pd.DataFrame) -> dict[str, float | bool | list[float]]:
     c190 = _crossings(t[:peak_index + 1], temp[:peak_index + 1], 190.0)
     c217 = _crossings(t, temp, 217.0)
     soak = float(c190[0] - c150[0]) if c150 and c190 else 0.0
-    above217 = float(c217[-1] - c217[0]) if len(c217) >= 2 else 0.0
-    area = float(np.trapezoid(np.maximum(temp[:peak_index + 1] - 217.0, 0.0), t[:peak_index + 1]))
-    left_duration = max(0.0, peak_time - c217[0]) if c217 else 0.0
-    right_duration = max(0.0, c217[-1] - peak_time) if len(c217) >= 2 else 0.0
+    durations, areas = _above_threshold(t, temp, 217.0)
+    above217 = float(durations.sum())
+    area = float(areas[:peak_index].sum())
+    left_crossing = max((crossing for crossing in c217 if crossing <= peak_time), default=t[0])
+    right_crossing = min((crossing for crossing in c217 if crossing >= peak_time), default=t[-1])
+    left_duration = peak_time - left_crossing if temp[peak_index] > 217.0 else 0.0
+    right_duration = right_crossing - peak_time if temp[peak_index] > 217.0 else 0.0
     common = min(left_duration, right_duration)
     if common > 0:
         tau = np.linspace(0.0, common, 501)

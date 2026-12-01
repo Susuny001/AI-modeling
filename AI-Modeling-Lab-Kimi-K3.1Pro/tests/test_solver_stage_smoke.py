@@ -3,10 +3,14 @@ from __future__ import annotations
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from modeling_lab.benchmark_solvers import CUMCM2009ASolver
-from modeling_lab.furnace import BASE_SETTINGS, ZONE_ENDS, ZONE_STARTS, ambient, fit_furnace, rate_group, read_calibration_data
+from modeling_lab.furnace import (
+    BASE_SETTINGS, ZONE_ENDS, ZONE_STARTS, ambient, curve_metrics,
+    fit_furnace, rate_group, read_calibration_data,
+)
 from modeling_lab.utils import read_json, write_json
 
 
@@ -46,3 +50,14 @@ def test_furnace_profile_switches_at_the_cooling_zone_entry():
     assert ambient(entry, BASE_SETTINGS) == 25
     assert rate_group(just_before) == 3
     assert rate_group(entry) == 4
+
+
+def test_furnace_integrates_only_the_parts_above_the_threshold():
+    curve = pd.DataFrame({
+        "time_s": [0, 1, 2, 3, 4],
+        "temperature_C": [215, 219, 215, 218, 215],
+    })
+    metrics = curve_metrics(curve)
+    assert metrics["above_217_time_s"] == pytest.approx(1 + 2 / 3)
+    assert metrics["area_217_to_peak_C_s"] == pytest.approx(0.5)
+    assert metrics["symmetry_area_C_s"] == pytest.approx(0)
