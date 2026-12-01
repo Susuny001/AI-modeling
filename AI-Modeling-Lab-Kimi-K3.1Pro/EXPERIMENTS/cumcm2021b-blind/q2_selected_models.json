@@ -1,0 +1,5 @@
+{
+  "c4_selectivity_pct": "random_forest",
+  "c4_yield_pct": "random_forest",
+  "ethanol_conversion_pct": "random_forest"
+}

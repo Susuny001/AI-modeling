@@ -1,0 +1,26 @@
+{
+  "source": "C:\\Users\\29380\\Doubao\\chats\\2026-12-01\\new-chat-2\\AI-Modeling-Lab-Kimi-K3.1Pro\\BENCHMARKS\\CUMCM2009A\\A2009data.xls",
+  "sheets": [
+    {
+      "name": "A题数据",
+      "rows": 470,
+      "columns": 8,
+      "csv": "sheet_01.csv",
+      "missing_cells": 2343
+    },
+    {
+      "name": "Sheet2",
+      "rows": 0,
+      "columns": 0,
+      "csv": "sheet_02.csv",
+      "missing_cells": 0
+    },
+    {
+      "name": "Sheet3",
+      "rows": 0,
+      "columns": 0,
+      "csv": "sheet_03.csv",
+      "missing_cells": 0
+    }
+  ]
+}

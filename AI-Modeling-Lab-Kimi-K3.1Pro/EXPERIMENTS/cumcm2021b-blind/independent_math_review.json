@@ -1,0 +1,24 @@
+{
+  "benchmark": "2021B",
+  "checks": [
+    {
+      "detail": "直接从clean_data两列重乘，最高为A3/400.0°C/44.728059776%。",
+      "evidence": [],
+      "name": "独立复核：114行收率与总最优",
+      "status": "PASS"
+    },
+    {
+      "detail": "排除所有T>=350°C记录后重排，最高为A2/325.0°C。",
+      "evidence": [],
+      "name": "独立复核：低于350°C最优",
+      "status": "PASS"
+    },
+    {
+      "detail": "独立读取计划文件为5行；详细不重复检查见validation.json。",
+      "evidence": [],
+      "name": "独立复核：新实验唯一性",
+      "status": "PASS"
+    }
+  ],
+  "summary": "独立重算收率排序和实验计划行数；未把统计预测当作真实反应实验。"
+}

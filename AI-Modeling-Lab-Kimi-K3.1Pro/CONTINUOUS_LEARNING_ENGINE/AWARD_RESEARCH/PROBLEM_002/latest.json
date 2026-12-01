@@ -1,0 +1,207 @@
+{
+  "benchmark": "2009A",
+  "gaps": [
+    "没有任何一篇材料同时满足全国奖身份核实、完整正文获得和全文通读。",
+    "厦门理工、华侨大学国一论文只取得封面；解放军理工大学国一/国二论文只有书目信息。",
+    "正式对照中的具体模型比较来自公开参考论文或部分试读，其全国奖项未核实。",
+    "未将不同定义的能量、电流、转速和转矩误差作直接优劣排名。"
+  ],
+  "metric_comparisons": [
+    {
+      "direct_rank": false,
+      "name": "第1～3问等效惯量、补偿惯量和驱动电流",
+      "note": "仅核对数值口径和符号，不以接近程度证明竞赛水平。",
+      "same_definition": true
+    },
+    {
+      "direct_rank": false,
+      "name": "第4问能量误差",
+      "note": "端点和积分算法可能不同，先复现再评价。",
+      "same_definition": true
+    },
+    {
+      "direct_rank": false,
+      "name": "本实验室能量误差与公开试读电流/转速/转矩误差",
+      "note": "只定性比较方法，不直接排名。",
+      "same_definition": false
+    }
+  ],
+  "official_award_index_url": "https://www.mcm.edu.cn/html_cn/node/46ab97f413941c6307a6cdbd4d664cf3.html",
+  "problem": "A",
+  "problem_id": "PROBLEM_002",
+  "report_path": "RESEARCH/AWARD_PAPERS/CUMCM2009A/COMPARISON_REPORT.md",
+  "report_sha256": "fac0856532bc8b52abaa5495296e435a20247ce3f718a6c335731d5a7cd320be",
+  "run_id": "cumcm2009a-blind",
+  "sources": [
+    {
+      "authors": [
+        "施晓敏",
+        "蔡耀旗",
+        "李传庆"
+      ],
+      "award_evidence_urls": [
+        "https://www.mcm.edu.cn/html_cn/node/46ab97f413941c6307a6cdbd4d664cf3.html",
+        "https://yysx.xmut.edu.cn/info/1179/3401.htm"
+      ],
+      "award_status": "VERIFIED",
+      "claimed_award": "全国一等奖",
+      "content_path": "RESEARCH/AWARD_PAPERS/CUMCM2009A/doc88_xmut.html",
+      "fulltext_status": "COVER_ONLY",
+      "notes": "官方名单本科组一等奖第191项；仅取得承诺书封面，不声称已读正文。",
+      "school": "厦门理工学院",
+      "source_id": "XMUT191",
+      "title": "制动器试验台的控制方法分析",
+      "url": "https://m.doc88.com/p-400265018913.html"
+    },
+    {
+      "authors": [
+        "杨金勇",
+        "黄艺霞",
+        "庄传贤"
+      ],
+      "award_evidence_urls": [
+        "https://www.mcm.edu.cn/html_cn/node/46ab97f413941c6307a6cdbd4d664cf3.html",
+        "https://www.hqu.edu.cn/info/1071/17331.htm"
+      ],
+      "award_status": "VERIFIED",
+      "claimed_award": "全国一等奖",
+      "content_path": "RESEARCH/AWARD_PAPERS/CUMCM2009A/doc88_hqu.html",
+      "fulltext_status": "COVER_ONLY",
+      "notes": "官方名单第80项；封面身份匹配，正文未取得。",
+      "school": "华侨大学",
+      "source_id": "HQU080",
+      "title": "制动器试验台的控制方法分析",
+      "url": "https://m.doc88.com/p-633428359321.html"
+    },
+    {
+      "authors": [
+        "徐兵",
+        "王光华",
+        "程四海"
+      ],
+      "award_evidence_urls": [
+        "https://www.mcm.edu.cn/html_cn/node/46ab97f413941c6307a6cdbd4d664cf3.html",
+        "https://pdfyl.ertongbook.com/68/33854386.pdf"
+      ],
+      "award_status": "VERIFIED",
+      "claimed_award": "全国一等奖",
+      "content_path": "RESEARCH/AWARD_PAPERS/CUMCM2009A/2005-2011_A_papers.pdf",
+      "fulltext_status": "BIBLIOGRAPHIC_ONLY",
+      "notes": "官方名单第210项；出版目录第261页起。所得PDF只有17页试读，不含正文。",
+      "school": "解放军理工大学",
+      "source_id": "PLA210",
+      "title": "制动器试验台的控制方法分析",
+      "url": "https://pdfyl.ertongbook.com/68/33854386.pdf"
+    },
+    {
+      "authors": [
+        "李志坚",
+        "郑钢锤",
+        "孟宪宇"
+      ],
+      "award_evidence_urls": [
+        "https://www.mcm.edu.cn/html_cn/node/46ab97f413941c6307a6cdbd4d664cf3.html",
+        "https://pdfyl.ertongbook.com/68/33854386.pdf"
+      ],
+      "award_status": "VERIFIED",
+      "claimed_award": "全国一等奖",
+      "content_path": "RESEARCH/AWARD_PAPERS/CUMCM2009A/2005-2011_A_papers.pdf",
+      "fulltext_status": "BIBLIOGRAPHIC_ONLY",
+      "notes": "官方名单第211项；出版目录第276页起，正文未获得。",
+      "school": "解放军理工大学",
+      "source_id": "PLA211",
+      "title": "制动器试验台控制方法的模型研究",
+      "url": "https://pdfyl.ertongbook.com/68/33854386.pdf"
+    },
+    {
+      "authors": [
+        "王平",
+        "郑建超",
+        "黄涛"
+      ],
+      "award_evidence_urls": [
+        "https://www.mcm.edu.cn/html_cn/node/46ab97f413941c6307a6cdbd4d664cf3.html",
+        "https://pdfyl.ertongbook.com/68/33854386.pdf"
+      ],
+      "award_status": "VERIFIED",
+      "claimed_award": "全国二等奖",
+      "content_path": "RESEARCH/AWARD_PAPERS/CUMCM2009A/2005-2011_A_papers.pdf",
+      "fulltext_status": "BIBLIOGRAPHIC_ONLY",
+      "notes": "官方名单本科组二等奖第785项；出版目录第294页起，正文未获得。",
+      "school": "解放军理工大学",
+      "source_id": "PLA785",
+      "title": "制动器试验台的控制方法分析",
+      "url": "https://pdfyl.ertongbook.com/68/33854386.pdf"
+    },
+    {
+      "authors": [
+        "张俊丽",
+        "吴凡",
+        "杨彬"
+      ],
+      "award_evidence_urls": [
+        "https://www.mcm.edu.cn/html_cn/node/46ab97f413941c6307a6cdbd4d664cf3.html",
+        "https://news.hhtc.edu.cn/info/1003/6290.htm",
+        "https://news.hhtc.edu.cn/info/1003/8552.htm"
+      ],
+      "award_status": "CONFLICT_RESOLVED",
+      "claimed_award": "全国一等奖",
+      "fulltext_status": "UNAVAILABLE",
+      "notes": "校方历史报道冲突；以官方最终名单第116项全国一等奖为准，未找到可归属该队的论文全文。",
+      "school": "怀化学院",
+      "source_id": "HHTC116",
+      "title": "制动器试验台的控制方法分析",
+      "url": "https://news.hhtc.edu.cn/info/1003/8552.htm"
+    },
+    {
+      "authors": [
+        "郑晨",
+        "王文霞",
+        "李培飞"
+      ],
+      "award_evidence_urls": [],
+      "award_status": "UNVERIFIED",
+      "claimed_award": "未核实",
+      "content_path": "RESEARCH/AWARD_PAPERS/CUMCM2009A/haust_public_reading_notes.md",
+      "fulltext_status": "READ",
+      "notes": "网页全文已分两段完整读取；只作公开参考论文，不称国奖论文。",
+      "school": "河南科技大学",
+      "source_id": "HAUST_PUBLIC",
+      "title": "制动器试验台的控制方法分析",
+      "url": "https://www.shumo.com/forum/forum.php?aid=NzQwfDAwYmQ3MGQ1fDE3ODM2MDE5MTJ8MHwyMDA3Ng==&mod=attachment"
+    },
+    {
+      "authors": [
+        "苏建龙",
+        "黄雯丽",
+        "傅戈平"
+      ],
+      "award_evidence_urls": [],
+      "award_status": "UNVERIFIED",
+      "claimed_award": "未核实",
+      "content_path": "RESEARCH/AWARD_PAPERS/CUMCM2009A/chengdu_public_preview.pdf",
+      "fulltext_status": "PARTIAL",
+      "notes": "14页公开试读，约半文；同校其他队的国奖不能转移给本队。",
+      "school": "成都理工大学",
+      "source_id": "CDUT_PUBLIC",
+      "title": "制动器试验台的控制方法分析",
+      "url": "https://m.book118.com/try_down/327141200103006162.pdf"
+    },
+    {
+      "authors": [],
+      "award_evidence_urls": [],
+      "award_status": "UNVERIFIED",
+      "claimed_award": "页面自称一等奖",
+      "content_path": "RESEARCH/AWARD_PAPERS/CUMCM2009A/unverified_first_preview.pdf",
+      "fulltext_status": "PARTIAL",
+      "notes": "11页公开试读，无可匹配官方名单的作者和学校；只比较可读方法，不认可其奖项标签。",
+      "school": "未知",
+      "source_id": "ANON_FIRST_TITLE",
+      "title": "页面文件名自称2009A一等奖论文的匿名材料",
+      "url": "https://m.book118.com/try_down/418117105064006135.pdf"
+    }
+  ],
+  "status": "COMPLETED_WITH_GAPS",
+  "version": 1,
+  "year": 2009
+}

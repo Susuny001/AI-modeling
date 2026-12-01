@@ -1,0 +1,10 @@
+{
+  "energy_error_J": 22.26717731586541,
+  "final_speed_error_rad_s": -0.0194419642857504,
+  "max_abs_current_A": 120.859375,
+  "max_abs_speed_error_rad_s": 0.019925595238113658,
+  "relative_energy_error_percent": 0.04404587906985062,
+  "road_brake_energy_J": 50554.507677217145,
+  "speed_rmse_rad_s": 0.01774486388360356,
+  "test_brake_energy_J": 50532.24049990128
+}

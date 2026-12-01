@@ -1,0 +1,18 @@
+{
+  "created_at": "2026-12-01T17:56:25+08:00",
+  "evidence": "RESEARCH/AWARD_PAPERS/CUMCM2009A/COMPARISON_REPORT.md区分了官方国奖身份、正文阅读范围和书目状态；怀化学院历史报道冲突以官方名单解决。公开试读2.31%/1.91%为电流误差，本实验室0.044%等为能量误差，禁止直接比较。",
+  "implementation": "新增CORE/modeling_lab/award_research.py、CLI learn-award、CONTINUOUS_LEARNING_ENGINE/AWARD_RESEARCH和tests/test_award_research.py。",
+  "out_of_scope": "不能保证互联网材料永久可访问，不把搜索摘要当正文，不根据来源标签推断作者身份，不替代数学复现，也不自动证明论文方法有效。",
+  "problem": "公开论文检索容易把文件名自称一等奖当成真实国奖，或把只有封面的论文写成已通读；不同论文的能量、电流、转速和转矩误差也可能被错误直接排名。",
+  "proposal_id": "EVOLVE_002",
+  "regression_tags": [
+    "award_research",
+    "blind_seal",
+    "source_verification",
+    "metric_comparability"
+  ],
+  "scope": "国赛题独立求解和初步论文之后的事后公开论文研究；盲测必须先封存解锁；记录国一、国二和其他公开论文的证据状态与指标口径。",
+  "status": "PROPOSED",
+  "validation_plan": "测试缺少组委会证据的VERIFIED来源必须被拒绝；指标定义不同却direct_rank=true必须被拒绝；盲测未解锁必须拒绝；合法研究登记后应保留报告哈希并递增版本；运行全项目回归。",
+  "validation_reports": []
+}

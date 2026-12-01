@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-01T18:52:12+08:00",
+  "evidence": [
+    "EXPERIMENTS/cumcm2021b-blind/q3_recommendations.json：A3/450°C预测收率54.213903%，封存时仅文字标注待实验",
+    "RESEARCH/AWARD_PAPERS/CUMCM2021B/candidate_anchor_audit.json：同催化剂同温度实测锚点偏差11.095461个百分点，自动降为EXPLORATION",
+    "RESEARCH/AWARD_PAPERS/CUMCM2021B/COMPARISON_REPORT.md：公开对照后确认需要把实测锚点与推荐值同表报告"
+  ],
+  "out_of_scope": [
+    "没有同组实测记录时不得虚构锚点，应直接报缺口",
+    "锚点偏差不是置信区间，不证明因果关系，也不替代真实平行实验",
+    "不修改已封存的2021B结果和论文，不使用2020C保留题"
+  ],
+  "problem": "统计或机器学习模型给出的最优候选可能恰好落在拟合误差较大的温度端点；只报预测最优值会把模型误差误读成真实工艺提升。",
+  "proposal_id": "EVOLVE_003",
+  "regression_tags": [
+    "candidate-anchor",
+    "2021B",
+    "paper-summary",
+    "award-research",
+    "full-pytest"
+  ],
+  "scope": "同一组存在实测记录的表格回归、曲线推荐和离散实验候选；为每个推荐点补充最近温度锚点、预测减实测、端点标记和实验确认门禁。",
+  "status": "PROPOSED",
+  "validation_plan": "运行合成内点、端点大偏差、真实2021B A3推荐三项单元测试及全项目回归；检查所有候选requires_experiment恒为真，真实A3自动降为EXPLORATION。",
+  "validation_reports": []
+}

@@ -1,0 +1,65 @@
+{
+  "benchmark": "CUMCM2020A",
+  "year": 2020,
+  "problem": "A",
+  "registered_at": "2026-12-01T18:40:00+08:00",
+  "sources": [
+    {
+      "source_id": "official_awards_2020",
+      "title": "2020高教社杯全国大学生数学建模竞赛获奖名单（终稿）",
+      "authors": "全国大学生数学建模竞赛组委会",
+      "year": 2020,
+      "award_status": "UNVERIFIED",
+      "fulltext_status": "BIBLIOGRAPHIC_ONLY",
+      "url": "https://www.mcm.edu.cn/html_cn/node/15767d638d52e1d38c64ea910de792d1.html",
+      "award_evidence_urls": [],
+      "content_path": null,
+      "notes": "官方名单全文已提取至winners2020.txt，但名单没有赛题字段，不能把任意队伍映射到A题展示论文。"
+    },
+    {
+      "source_id": "A070_official_display",
+      "title": "炉温曲线的机理建模与优化设计（官方展示A070）",
+      "authors": "匿名展示编号A070",
+      "year": 2020,
+      "award_status": "UNVERIFIED",
+      "fulltext_status": "READ",
+      "url": "https://dxs.moe.gov.cn/zx/a/hd_sxjm_sxjmlw_2020qgdxssxjmjslwzs/201103/1609388.shtml",
+      "award_evidence_urls": [],
+      "content_path": "RESEARCH/AWARD_PAPERS/CUMCM2020A/A070_official_reading_notes.md",
+      "notes": "论文页码1～34连续全文已读；组委会官方展示可核实，但全国一等奖/二等奖身份无法从匿名页面和获奖名单建立映射。"
+    },
+    {
+      "source_id": "A147_official_display",
+      "title": "基于一维热传导方程的炉温曲线机理模型研究（官方展示A147）",
+      "authors": "匿名展示编号A147",
+      "year": 2020,
+      "award_status": "UNVERIFIED",
+      "fulltext_status": "PARTIAL",
+      "url": "https://dxs.moe.gov.cn/zx/a/hd_sxjm_sxjmlw_2020qgdxssxjmjslwzs/201103/1609389.shtml",
+      "award_evidence_urls": [],
+      "content_path": "RESEARCH/AWARD_PAPERS/CUMCM2020A/A147_official_reading_notes.md",
+      "notes": "摘要、正文、参考文献和支撑材料清单已读，后续大段代码附录未逐页通读；奖项未核实。"
+    }
+  ],
+  "report_path": "RESEARCH/AWARD_PAPERS/CUMCM2020A/COMPARISON_REPORT.md",
+  "metric_comparisons": [
+    {
+      "lab_metric": "六段集总模型第2问可行速度、第3问面积、第4问绝对差对称面积",
+      "public_metric": "A070/A147不同环境模型、离散和搜索设置下的速度、面积及归一化对称指标",
+      "same_definition": false,
+      "direct_rank": false,
+      "note": "模型、边界和指标定义不同，不作论文高低或获奖水平排名。"
+    }
+  ],
+  "reusable_methods": [
+    "复杂热传导与简化集总模型应在同一数据上实算比较后再取舍",
+    "第4问可另建实验比较Pareto前沿、固定归一化权重和动态权重",
+    "模型验证与优化器稳定性验证分别报告",
+    "环境模型、板温状态方程和优化问题分层表达"
+  ],
+  "gaps": [
+    "没有取得能把A070/A147/A195匿名展示编号映射到官方全国一等奖或二等奖队伍的证据",
+    "A147后续代码附录未逐页通读，A195只定位入口未读正文",
+    "因此本轮没有同时满足全国奖身份核实和同题全文通读的论文，状态必须保留缺口"
+  ]
+}

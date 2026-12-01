@@ -1,0 +1,167 @@
+{
+  "algorithm": "SciPy最小二乘标定6个换热速率；常系数ODE指数步进；0.25 cm/min速度扫描加局部二分；差分进化处理制程约束，SLSQP局部抛光；固定随机种子。",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "evidence_paths": [
+        "q1_locations.csv",
+        "q1_curve.csv"
+      ],
+      "status": "CONDITIONAL",
+      "text": "第1问小温区3中点温度",
+      "unit": "°C",
+      "value": 130.083241
+    },
+    {
+      "claim_id": "C2",
+      "evidence_paths": [
+        "q1_locations.csv"
+      ],
+      "status": "CONDITIONAL",
+      "text": "第1问小温区6中点温度",
+      "unit": "°C",
+      "value": 170.142581
+    },
+    {
+      "claim_id": "C3",
+      "evidence_paths": [
+        "q1_locations.csv"
+      ],
+      "status": "CONDITIONAL",
+      "text": "第1问小温区7中点温度",
+      "unit": "°C",
+      "value": 190.482808
+    },
+    {
+      "claim_id": "C4",
+      "evidence_paths": [
+        "q1_locations.csv"
+      ],
+      "status": "CONDITIONAL",
+      "text": "第1问小温区8结束处温度",
+      "unit": "°C",
+      "value": 225.671326
+    },
+    {
+      "claim_id": "C5",
+      "evidence_paths": [
+        "q2_speed_scan.csv",
+        "q2_summary.json",
+        "q2_max_speed_curve.csv"
+      ],
+      "status": "CONDITIONAL",
+      "text": "第2问模型内最大可行过炉速度",
+      "unit": "cm/min",
+      "value": 82.75
+    },
+    {
+      "claim_id": "C6",
+      "evidence_paths": [
+        "q3_curve.csv",
+        "optimization_summary.json"
+      ],
+      "status": "CONDITIONAL",
+      "text": "第3问最佳可行解的217°C至峰值面积",
+      "unit": "°C·s",
+      "value": 356.806447
+    },
+    {
+      "claim_id": "C7",
+      "evidence_paths": [
+        "q4_curve.csv",
+        "optimization_summary.json"
+      ],
+      "status": "CONDITIONAL",
+      "text": "第4问联合目标最佳可行解的对称差异面积",
+      "unit": "°C·s",
+      "value": 50.360276
+    }
+  ],
+  "metrics": {
+    "calibration": {
+      "MAE_C": 1.5386848264767607,
+      "RMSE_C": 1.9355439898791231,
+      "max_abs_error_C": 7.330207622348375,
+      "nfev": 10,
+      "optimizer_message": "`ftol` termination condition is satisfied.",
+      "optimizer_success": true,
+      "rates_s^-1": [
+        0.00010000000000000026,
+        0.01865006437326111,
+        0.021367057605093505,
+        0.023468130759180736,
+        0.004243916452053436,
+        0.010343113824291367
+      ]
+    },
+    "q1": {
+      "above_217_time_s": 69.58033718888822,
+      "area_217_to_peak_C_s": 600.7944798857238,
+      "crossings_217_s": [
+        223.43431467717716,
+        293.0146518660654
+      ],
+      "max_rising_slope_C_s": 2.7447689595367706,
+      "min_falling_slope_C_s": -1.9913231450102558,
+      "peak_temperature_C": 241.91942971986302,
+      "peak_time_s": 265.0,
+      "process_feasible": true,
+      "rising_150_190_time_s": 75.21651953633211,
+      "symmetry_RMSE_C": 6.866996564396647,
+      "symmetry_area_C_s": 172.44661968831076
+    },
+    "q2": {
+      "grid_step_cm_min": 0.25,
+      "maximum_speed_cm_min": 82.75,
+      "method": "0.25 cm/min网格最后一个可行点",
+      "metrics": {
+        "above_217_time_s": 67.76498236224666,
+        "area_217_to_peak_C_s": 556.805635395242,
+        "crossings_217_s": [
+          208.38797981974255,
+          276.1529621819892
+        ],
+        "max_rising_slope_C_s": 2.9118110909086568,
+        "min_falling_slope_C_s": -1.9890228457666694,
+        "peak_temperature_C": 240.0656456807805,
+        "peak_time_s": 250.0,
+        "process_feasible": true,
+        "rising_150_190_time_s": 74.51565304386303,
+        "symmetry_RMSE_C": 6.965812454255903,
+        "symmetry_area_C_s": 162.29419592194805
+      }
+    },
+    "q3": {
+      "above_217_time_s": 52.03570818483277,
+      "area_217_to_peak_C_s": 356.80644660936656,
+      "crossings_217_s": [
+        185.77986952299355,
+        237.81557770782632
+      ],
+      "max_rising_slope_C_s": 2.8698475587045778,
+      "min_falling_slope_C_s": -2.0182977870987315,
+      "peak_temperature_C": 240.01345193982132,
+      "peak_time_s": 213.75,
+      "process_feasible": true,
+      "rising_150_190_time_s": 60.787212773365695,
+      "symmetry_RMSE_C": 2.3282175515129238,
+      "symmetry_area_C_s": 52.088516290029126
+    },
+    "q4": {
+      "above_217_time_s": 51.70822183521898,
+      "area_217_to_peak_C_s": 354.1682803839415,
+      "crossings_217_s": [
+        183.9538963880887,
+        235.6621182233077
+      ],
+      "max_rising_slope_C_s": 2.8945206926280207,
+      "min_falling_slope_C_s": -2.020313889955105,
+      "peak_temperature_C": 239.99999999888524,
+      "peak_time_s": 211.75,
+      "process_feasible": true,
+      "rising_150_190_time_s": 60.739131783661804,
+      "symmetry_RMSE_C": 2.2669239062953213,
+      "symmetry_area_C_s": 50.360275723826014
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "q3": {
+    "de_message": "Maximum number of iterations has been exceeded.",
+    "de_nfev": 1054,
+    "de_success": false,
+    "global_optimality_proven": false,
+    "local_message": "Optimization terminated successfully",
+    "local_nfev": 447,
+    "local_success": true,
+    "metrics": {
+      "above_217_time_s": 52.03570818483277,
+      "area_217_to_peak_C_s": 356.80644660936656,
+      "crossings_217_s": [
+        185.77986952299355,
+        237.81557770782632
+      ],
+      "max_rising_slope_C_s": 2.8698475587045778,
+      "min_falling_slope_C_s": -2.0182977870987315,
+      "peak_temperature_C": 240.01345193982132,
+      "peak_time_s": 213.75,
+      "process_feasible": true,
+      "rising_150_190_time_s": 60.787212773365695,
+      "symmetry_RMSE_C": 2.3282175515129238,
+      "symmetry_area_C_s": 52.088516290029126
+    },
+    "objective": "area",
+    "objective_value": 356.80644660936656,
+    "settings_11_zones": [
+      179.71895806980461,
+      179.71895806980461,
+      179.71895806980461,
+      179.71895806980461,
+      179.71895806980461,
+      185.2011214854944,
+      232.8656859686242,
+      264.8162799270511,
+      264.8162799270511,
+      25.0,
+      25.0
+    ],
+    "temperature_speed_vector": [
+      179.71895806980461,
+      185.2011214854944,
+      232.8656859686242,
+      264.8162799270511,
+      96.70175438623356
+    ]
+  },
+  "q4": {
+    "de_message": "Maximum number of iterations has been exceeded.",
+    "de_nfev": 1028,
+    "de_success": false,
+    "global_optimality_proven": false,
+    "local_message": "Optimization terminated successfully",
+    "local_nfev": 493,
+    "local_success": true,
+    "metrics": {
+      "above_217_time_s": 51.70822183521898,
+      "area_217_to_peak_C_s": 354.1682803839415,
+      "crossings_217_s": [
+        183.9538963880887,
+        235.6621182233077
+      ],
+      "max_rising_slope_C_s": 2.8945206926280207,
+      "min_falling_slope_C_s": -2.020313889955105,
+      "peak_temperature_C": 239.99999999888524,
+      "peak_time_s": 211.75,
+      "process_feasible": true,
+      "rising_150_190_time_s": 60.739131783661804,
+      "symmetry_RMSE_C": 2.2669239062953213,
+      "symmetry_area_C_s": 50.360275723826014
+    },
+    "objective": "area_plus_symmetry_area",
+    "objective_value": 404.52855610776754,
+    "settings_11_zones": [
+      181.04638904862884,
+      181.04638904862884,
+      181.04638904862884,
+      181.04638904862884,
+      181.04638904862884,
+      190.03207247284968,
+      230.38090329391846,
+      264.9999999999999,
+      264.9999999999999,
+      25.0,
+      25.0
+    ],
+    "temperature_speed_vector": [
+      181.04638904862884,
+      190.03207247284968,
+      230.38090329391846,
+      264.9999999999999,
+      97.63969929502431
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "algorithm": "NumPy/Scikit-learn 最小二乘；固定随机种子；五折交叉验证在 validation 阶段执行。",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "evidence_paths": [
+        "predictions.csv",
+        "model_training_metrics.csv"
+      ],
+      "status": "CONDITIONAL",
+      "text": "线性模型斜率估计",
+      "unit": "1",
+      "value": 2.019158
+    },
+    {
+      "claim_id": "C2",
+      "evidence_paths": [
+        "predictions.csv"
+      ],
+      "status": "CONDITIONAL",
+      "text": "线性模型截距估计",
+      "unit": "1",
+      "value": 2.954419
+    }
+  ],
+  "models": [
+    {
+      "MAE": 0.33752344367676906,
+      "R2": 0.9848843377752868,
+      "RMSE": 0.4387133694819025,
+      "model": "linear"
+    },
+    {
+      "MAE": 0.33838436319985754,
+      "R2": 0.9848926306488778,
+      "RMSE": 0.43859300778016674,
+      "model": "quadratic"
+    }
+  ]
+}

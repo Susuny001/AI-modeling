@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "detail": "result.json",
+      "evidence": [],
+      "name": "结果 JSON 可解析",
+      "status": "PASS"
+    },
+    {
+      "detail": "所有数值均为有限值",
+      "evidence": [],
+      "name": "数值有限性",
+      "status": "PASS"
+    },
+    {
+      "detail": "2 条主张均有证据路径",
+      "evidence": [],
+      "name": "关键主张可追溯",
+      "status": "PASS"
+    },
+    {
+      "detail": "SHA256=766b5241f81b44694fa75d9d6b11f503a103eaa1e35de7e9a5c5552ef6439742",
+      "evidence": [],
+      "name": "结果指纹",
+      "status": "PASS"
+    }
+  ],
+  "independence": "直接解析结果文件，不采信求解器自报状态"
+}

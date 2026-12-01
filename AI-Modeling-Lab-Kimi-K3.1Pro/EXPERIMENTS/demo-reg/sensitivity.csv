@@ -1,0 +1,5 @@
+parameter,parameter_change,baseline_output,perturbed_output,relative_output_change
+intercept,-0.1,6.0,5.7,-0.04999999999999997
+intercept,0.1,6.0,6.300000000000001,0.05000000000000012
+slope,-0.1,6.0,5.7,-0.04999999999999997
+slope,0.1,6.0,6.300000000000001,0.05000000000000012

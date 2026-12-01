@@ -1,0 +1,25 @@
+# 数学建模方法卡索引
+
+每张卡均含问题、场景、原理、推导、假设、数据、求解、代码、验证、错误、边界和案例。
+
+- [模型选择：从题目结构到候选实验](METHOD_CARDS/00_model_selection.md)
+- [微积分与变分思想](METHOD_CARDS/01_calculus.md)
+- [线性代数与矩阵分解](METHOD_CARDS/02_linear_algebra.md)
+- [概率论与数理统计](METHOD_CARDS/03_probability_statistics.md)
+- [常微分方程](METHOD_CARDS/04_ordinary_differential_equations.md)
+- [数值计算、插值与误差控制](METHOD_CARDS/05_numerical_methods.md)
+- [回归分析与正则化](METHOD_CARDS/06_regression.md)
+- [时间序列、ARIMA 与状态空间](METHOD_CARDS/07_time_series.md)
+- [线性规划](METHOD_CARDS/08_linear_programming.md)
+- [整数规划与混合整数规划](METHOD_CARDS/09_integer_programming.md)
+- [非线性优化与全局搜索](METHOD_CARDS/10_nonlinear_optimization.md)
+- [多目标优化与 Pareto 分析](METHOD_CARDS/11_multiobjective_optimization.md)
+- [预测模型：灰色、马尔可夫与组合预测](METHOD_CARDS/12_forecasting_models.md)
+- [机器学习、树模型与模型解释](METHOD_CARDS/13_machine_learning.md)
+- [神经网络与物理约束学习](METHOD_CARDS/14_neural_networks.md)
+- [机理建模、守恒与动力学](METHOD_CARDS/15_mechanistic_dynamics.md)
+- [蒙特卡洛模拟与随机实验](METHOD_CARDS/16_monte_carlo.md)
+- [综合评价、AHP 与 TOPSIS](METHOD_CARDS/17_comprehensive_evaluation.md)
+- [模型检验、交叉验证与残差诊断](METHOD_CARDS/18_model_validation.md)
+- [敏感性分析：局部与全局](METHOD_CARDS/19_sensitivity_analysis.md)
+- [稳健性、不确定性与压力测试](METHOD_CARDS/20_robustness_analysis.md)

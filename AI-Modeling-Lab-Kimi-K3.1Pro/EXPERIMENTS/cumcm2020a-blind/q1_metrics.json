@@ -1,0 +1,16 @@
+{
+  "above_217_time_s": 69.58033718888822,
+  "area_217_to_peak_C_s": 600.7944798857238,
+  "crossings_217_s": [
+    223.43431467717716,
+    293.0146518660654
+  ],
+  "max_rising_slope_C_s": 2.7447689595367706,
+  "min_falling_slope_C_s": -1.9913231450102558,
+  "peak_temperature_C": 241.91942971986302,
+  "peak_time_s": 265.0,
+  "process_feasible": true,
+  "rising_150_190_time_s": 75.21651953633211,
+  "symmetry_RMSE_C": 6.866996564396647,
+  "symmetry_area_C_s": 172.44661968831076
+}

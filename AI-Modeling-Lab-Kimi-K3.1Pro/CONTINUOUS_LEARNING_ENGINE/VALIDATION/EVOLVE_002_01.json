@@ -1,0 +1,14 @@
+{
+  "proposal_id": "EVOLVE_002",
+  "passed": true,
+  "holdout_used": false,
+  "scope": "公开获奖论文证据门禁、盲测封存门禁和指标可比性；未使用2020C保留题。",
+  "tests": [
+    {"name": "无官方证据的奖项声明拒绝", "status": "PASS", "evidence": "tests/test_award_research.py；仅有第三方标题的VERIFIED记录返回组委会证据错误。"},
+    {"name": "不同指标直接排名拒绝", "status": "PASS", "evidence": "same_definition=false且direct_rank=true返回禁止直接排名错误。"},
+    {"name": "盲测封存与版本化登记", "status": "PASS", "evidence": "未解锁拒绝；解锁后两次登记版本1/2，保存报告SHA256。"},
+    {"name": "2009A真实研究登记", "status": "PASS", "evidence": "learn-award返回COMPLETED_WITH_GAPS；未把未读国奖正文标成已读。"},
+    {"name": "全项目历史回归", "status": "PASS", "evidence": "14项pytest全部通过。"}
+  ],
+  "result": "可将证据分层和指标口径检查作为通用研究流程知识；它只保证记录纪律，不保证论文方法本身正确。"
+}

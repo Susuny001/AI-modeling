@@ -1,0 +1,39 @@
+{
+  "model_below350": {
+    "catalyst_id": "A2",
+    "observed_temp_max": 350.0,
+    "observed_temp_min": 250.0,
+    "predicted_c4_selectivity_pct": 39.79897024000002,
+    "predicted_c4_yield_pct": 27.863983223194317,
+    "predicted_conversion_pct": 70.01181953996785,
+    "scope": "below350",
+    "temperature_C": 349.8
+  },
+  "model_overall": {
+    "catalyst_id": "A3",
+    "observed_temp_max": 450.0,
+    "observed_temp_min": 250.0,
+    "predicted_c4_selectivity_pct": 58.34401197604791,
+    "predicted_c4_yield_pct": 54.21390305828358,
+    "predicted_conversion_pct": 92.92110916290797,
+    "scope": "all",
+    "temperature_C": 450.0
+  },
+  "observed_below350": {
+    "c4_selectivity_pct": 30.62,
+    "c4_yield_pct": 17.264309323382783,
+    "catalyst_id": "A2",
+    "combination": "200mg 2wt%Co/SiO2- 200mg HAP-乙醇浓度1.68ml/min",
+    "ethanol_conversion_pct": 56.3824602331247,
+    "temperature_C": 325.0
+  },
+  "observed_overall": {
+    "c4_selectivity_pct": 53.43,
+    "c4_yield_pct": 44.72805977609709,
+    "catalyst_id": "A3",
+    "combination": "200mg 1wt%Co/SiO2- 200mg HAP-乙醇浓度0.9ml/min",
+    "ethanol_conversion_pct": 83.7133815760754,
+    "temperature_C": 400.0
+  },
+  "warning": "模型推荐是待实验候选；实测最优只说明附件已有实验中的最高值。"
+}

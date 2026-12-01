@@ -1,0 +1,65 @@
+{
+  "benchmark": "CUMCM2021B",
+  "year": 2021,
+  "problem": "B",
+  "registered_at": "2026-12-01T18:45:00+08:00",
+  "sources": [
+    {
+      "source_id": "official_awards_2021",
+      "title": "2021高教社杯全国大学生数学建模竞赛获奖名单（终稿）",
+      "authors": "全国大学生数学建模竞赛组委会",
+      "year": 2021,
+      "award_status": "UNVERIFIED",
+      "fulltext_status": "BIBLIOGRAPHIC_ONLY",
+      "url": "https://www.mcm.edu.cn/html_cn/node/5d988b4e510d9dc78168e258dc76a48f.html",
+      "award_evidence_urls": [],
+      "content_path": null,
+      "notes": "官方名单全文已提取至winners2021.txt，但名单没有赛题字段，不能映射匿名B题展示论文。"
+    },
+    {
+      "source_id": "B007_official_display",
+      "title": "C4烯烃制备分析与试验设计（官方展示B007）",
+      "authors": "匿名展示编号B007",
+      "year": 2021,
+      "award_status": "UNVERIFIED",
+      "fulltext_status": "READ",
+      "url": "https://dxs.moe.gov.cn/zx/a/hd_sxjm_sxjmlw_2021qgdxssxjmjslwzs/241212/1734070.shtml",
+      "award_evidence_urls": [],
+      "content_path": "RESEARCH/AWARD_PAPERS/CUMCM2021B/B007_official_reading_notes.md",
+      "notes": "45页全文含代码附录已读；官方展示身份可核实，全国奖等级未核实。"
+    },
+    {
+      "source_id": "B026_official_display",
+      "title": "基于双因素方差分析的乙醇制备C4烯烃的研究（官方展示B026）",
+      "authors": "匿名展示编号B026",
+      "year": 2021,
+      "award_status": "UNVERIFIED",
+      "fulltext_status": "READ",
+      "url": "https://dxs.moe.gov.cn/zx/a/hd_sxjm_sxjmlw_2021qgdxssxjmjslwzs/241212/1734072.shtml",
+      "award_evidence_urls": [],
+      "content_path": "RESEARCH/AWARD_PAPERS/CUMCM2021B/B026_official_reading_notes.md",
+      "notes": "26页全文含Matlab附录已读；官方展示身份可核实，全国奖等级未核实。"
+    }
+  ],
+  "report_path": "RESEARCH/AWARD_PAPERS/CUMCM2021B/COMPARISON_REPORT.md",
+  "metric_comparisons": [
+    {
+      "lab_metric": "原始114条记录的百分数收率及按催化剂分组OOF误差",
+      "public_metric": "B007/B026经筛选或插值后的拟合收率、回归优度和优化结果",
+      "same_definition": false,
+      "direct_rank": false,
+      "note": "数据处理、温度范围、百分数缩放和验证口径不同，不直接排名。"
+    }
+  ],
+  "reusable_methods": [
+    "新增实验逐条写明化学对照目的，而不只给算法评分",
+    "Logistic和分段曲线可作为同数据候选，经留出验证后再决定采用",
+    "插值点不能冒充实测点，模型推荐必须附最近实测锚点",
+    "模型内候选、化学补盲和平行重复可组成混合实验设计"
+  ],
+  "gaps": [
+    "B160、B050只定位官方入口未通读",
+    "没有匿名展示编号到全国一等奖或二等奖队伍的可靠映射",
+    "本轮没有全国奖身份与同题全文同时核实的论文，必须保留COMPLETED_WITH_GAPS"
+  ]
+}

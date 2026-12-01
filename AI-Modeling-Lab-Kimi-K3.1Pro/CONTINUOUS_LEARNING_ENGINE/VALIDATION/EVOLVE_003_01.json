@@ -1,0 +1,31 @@
+{
+  "proposal_id": "EVOLVE_003",
+  "passed": true,
+  "holdout_used": false,
+  "executed_at": "2026-12-01",
+  "command": "python -m pytest tests -q",
+  "tests": [
+    {
+      "name": "合成内点小偏差仍要求实验",
+      "status": "PASS",
+      "evidence": "tests/test_candidate_guard.py::test_anchor_guard_keeps_interior_candidate_experimental"
+    },
+    {
+      "name": "端点和大偏差自动降级",
+      "status": "PASS",
+      "evidence": "tests/test_candidate_guard.py::test_anchor_guard_downgrades_endpoint_and_large_deviation"
+    },
+    {
+      "name": "真实2021B A3/450°C推荐锚点审计",
+      "status": "PASS",
+      "evidence": "RESEARCH/AWARD_PAPERS/CUMCM2021B/candidate_anchor_audit.json；绝对偏差11.095461390876672，类别EXPLORATION"
+    },
+    {
+      "name": "全项目回归",
+      "status": "PASS",
+      "evidence": "17 passed；仅3条已有xlrd未来弃用警告，无测试失败"
+    }
+  ],
+  "sealed_results_modified": false,
+  "holdout_note": "HOLDOUT_001=2020C未读取、未调参、未用于验证。"
+}

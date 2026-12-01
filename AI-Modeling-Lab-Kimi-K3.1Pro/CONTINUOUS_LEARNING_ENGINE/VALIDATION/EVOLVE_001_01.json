@@ -1,0 +1,12 @@
+{
+  "proposal_id": "EVOLVE_001",
+  "passed": true,
+  "holdout_used": false,
+  "scope": "只运行求解器阶段合同和全项目历史回归；未使用2020C保留题。",
+  "tests": [
+    {"name": "2009A求解与改进阶段实际冒烟", "status": "PASS", "evidence": "tests/test_solver_stage_smoke.py；在pytest临时目录运行，未触碰封存实验。"},
+    {"name": "改进阶段重复执行幂等性", "status": "PASS", "evidence": "连续两次improve后的完整result.json相同，7条主张，C6/C7各1条。"},
+    {"name": "全项目历史回归", "status": "PASS", "evidence": "python -m pytest tests -q：14项全部通过；仅有xlrd将来弃用警告，无失败。"}
+  ],
+  "result": "修复了漏导入所需的实际阶段覆盖和重复主张风险；原有状态恢复、知识晋升/回滚、保留题和独立复核测试均保留。"
+}

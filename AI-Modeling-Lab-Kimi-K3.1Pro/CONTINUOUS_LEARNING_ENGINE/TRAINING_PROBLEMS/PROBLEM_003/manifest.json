@@ -1,0 +1,26 @@
+{
+  "award_research": {
+    "path": "CONTINUOUS_LEARNING_ENGINE/AWARD_RESEARCH/PROBLEM_003/study_v1.json",
+    "report_path": "RESEARCH/AWARD_PAPERS/CUMCM2020A/COMPARISON_REPORT.md",
+    "status": "COMPLETED_WITH_GAPS",
+    "version": 1
+  },
+  "blind": true,
+  "experiment_path": "EXPERIMENTS/cumcm2020a-blind",
+  "mode": "full",
+  "problem_id": "PROBLEM_003",
+  "problem_sha256": "dc7baf418b1e6223627acb093397321654385745820dc0980921e0342860c394",
+  "registered_at": "2026-12-01T18:10:03+08:00",
+  "resource_usage": {
+    "accounting_limit": "generic 的 token 数需由适配器实际返回，未知时保持 null，不估算冒充测量。",
+    "compute_scope": "本地 CPU；内置演示与注册赛题求解器不使用 GPU/付费 API",
+    "historical_failures": 1,
+    "llm_calls": 0,
+    "stages_executed_or_reused": 10,
+    "wall_seconds": 242.0
+  },
+  "run_id": "cumcm2020a-blind",
+  "status": "COMPLETED",
+  "title": "problem_official",
+  "updated_at": "2026-12-01T18:40:00+08:00"
+}

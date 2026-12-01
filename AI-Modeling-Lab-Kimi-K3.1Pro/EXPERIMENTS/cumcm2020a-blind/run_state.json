@@ -1,0 +1,392 @@
+{
+  "blind": true,
+  "comparison_unlocked": true,
+  "completed": {
+    "analysis": {
+      "artifacts": [
+        {
+          "bytes": 939,
+          "path": "analysis.json",
+          "sha256": "8d7694dc280a12639c2d7af27e38727d68193dfbf3b261d56af979e690dd1aef"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "已生成 analysis.json",
+          "evidence": [],
+          "name": "题意结构化",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:10:09+08:00"
+    },
+    "candidates": {
+      "artifacts": [
+        {
+          "bytes": 1023,
+          "path": "candidates.json",
+          "sha256": "cc8b49e884d5503faab3649258e5100636fb9f2e7a490a45a7f359e87fc85574"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "3 个候选",
+          "evidence": [],
+          "name": "候选模型数量",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:10:09+08:00"
+    },
+    "derivation": {
+      "artifacts": [
+        {
+          "bytes": 5140,
+          "path": "derivation.json",
+          "sha256": "deb6f6eb59248a4e3af471eb230e0703261e7847d517b79553cf3b5b59c124b5"
+        },
+        {
+          "bytes": 3148,
+          "path": "derivation.md",
+          "sha256": "fd2835f8333cb30db494b9d25b92f1c15886561239e97c50606fd08acd7492e4"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "检查符号、假设和推导文本",
+          "evidence": [],
+          "name": "符号与假设",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:10:09+08:00"
+    },
+    "improvement": {
+      "artifacts": [
+        {
+          "bytes": 591,
+          "path": "improvement.json",
+          "sha256": "d75d67920d1feefb825c71447b45cdb1746e2b40fd10e27d4cced48638f135e0"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "第3问单独最小化面积得到A=356.806447°C·s、S=52.088516°C·s；第4问最小化A+S得到A=354.168280°C·s、S=50.360276°C·s。两个目标分别保存，未把合成目标伪装成唯一答案。",
+          "evidence": [],
+          "name": "改进闭环",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:14:05+08:00"
+    },
+    "intake": {
+      "artifacts": [
+        {
+          "bytes": 2032,
+          "path": "problem.md",
+          "sha256": "dc7baf418b1e6223627acb093397321654385745820dc0980921e0342860c394"
+        },
+        {
+          "bytes": 73,
+          "path": "input.json",
+          "sha256": "b4112eaa899580d292badd05af620e9527e011fdfb8fce84dcd4eacc701fb871"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "961 字符",
+          "evidence": [],
+          "name": "题目非空",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:10:09+08:00"
+    },
+    "paper": {
+      "artifacts": [
+        {
+          "bytes": 47,
+          "path": "paper.json",
+          "sha256": "c635ba8b49172ce908c8a0004501f046a2e2677316a823768667f682afb38fdc"
+        },
+        {
+          "bytes": 9831,
+          "path": "paper.md",
+          "sha256": "8205cc02c4f47271b335eedffe2ed72cdbaf25fb8e5a1394d8950d6e26705fdd"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "result.json",
+          "evidence": [],
+          "name": "结果 JSON 可解析",
+          "status": "PASS"
+        },
+        {
+          "detail": "所有数值均为有限值",
+          "evidence": [],
+          "name": "数值有限性",
+          "status": "PASS"
+        },
+        {
+          "detail": "7 条主张均有证据路径",
+          "evidence": [],
+          "name": "关键主张可追溯",
+          "status": "PASS"
+        },
+        {
+          "detail": "SHA256=bfd85463cf1ca63c4e23892c28745fddbdcebe0d8535979eb090974dd7c6e128",
+          "evidence": [],
+          "name": "结果指纹",
+          "status": "PASS"
+        },
+        {
+          "detail": "未发现常见占位符",
+          "evidence": [],
+          "name": "论文占位符",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:14:05+08:00"
+    },
+    "research": {
+      "artifacts": [
+        {
+          "bytes": 4247,
+          "path": "research.json",
+          "sha256": "8c39fc3761b811172a5e3bf4692c5796eaf881683225930be98c83abfdac240d"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "命中 5 张方法卡",
+          "evidence": [],
+          "name": "本地知识检索",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:10:09+08:00"
+    },
+    "review": {
+      "artifacts": [
+        {
+          "bytes": 1505,
+          "path": "review.json",
+          "sha256": "b01b52c809347ac62b5372cc89eb811578a8dff6ccf7f78d6e43f44f5456e156"
+        },
+        {
+          "bytes": 915,
+          "path": "independent_math_review.json",
+          "sha256": "b2a34c2f3df97098a46de43241ca3c50bb5a72987170fd4845b9dae01ec21e71"
+        },
+        {
+          "bytes": 559,
+          "path": "independent_math_review.md",
+          "sha256": "006c275682bb751bdd0e14f4e8c9afd7213de6ca905b2a800e9e93fe1a36f3a6"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "result.json",
+          "evidence": [],
+          "name": "结果 JSON 可解析",
+          "status": "PASS"
+        },
+        {
+          "detail": "所有数值均为有限值",
+          "evidence": [],
+          "name": "数值有限性",
+          "status": "PASS"
+        },
+        {
+          "detail": "7 条主张均有证据路径",
+          "evidence": [],
+          "name": "关键主张可追溯",
+          "status": "PASS"
+        },
+        {
+          "detail": "SHA256=bfd85463cf1ca63c4e23892c28745fddbdcebe0d8535979eb090974dd7c6e128",
+          "evidence": [],
+          "name": "结果指纹",
+          "status": "PASS"
+        },
+        {
+          "detail": "最大重构差=0°C。",
+          "evidence": [],
+          "name": "每0.5秒结果与完整曲线一致",
+          "status": "PASS"
+        },
+        {
+          "detail": "独立读取速度扫描表，检查高速侧没有遗漏的可行点。",
+          "evidence": [],
+          "name": "第2问高速侧不可行",
+          "status": "PASS"
+        },
+        {
+          "detail": "从优化摘要重新逐项比较上下界，未调用优化器的可行标志。",
+          "evidence": [],
+          "name": "q3制程约束独立读取",
+          "status": "PASS"
+        },
+        {
+          "detail": "从优化摘要重新逐项比较上下界，未调用优化器的可行标志。",
+          "evidence": [],
+          "name": "q4制程约束独立读取",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:14:05+08:00"
+    },
+    "solve": {
+      "artifacts": [
+        {
+          "bytes": 4898,
+          "path": "result.json",
+          "sha256": "bfd85463cf1ca63c4e23892c28745fddbdcebe0d8535979eb090974dd7c6e128"
+        },
+        {
+          "bytes": 24385,
+          "path": "solver_source.py",
+          "sha256": "ca80251b0d04ad867ab7b84fb7f7207736175de9d5fa5ab344acfa9d7b25632c"
+        },
+        {
+          "bytes": 22940,
+          "path": "source_attachment.xlsx",
+          "sha256": "fc42c478d1b37796de5157125d9ea9e33c75d29ba7d7af9885b340fd41ab1e7c"
+        },
+        {
+          "bytes": 448,
+          "path": "sources.json",
+          "sha256": "0b01aa6a02dd728c636b0f689fb0266e4db1689f379d8366aac5f14745ba0f6d"
+        },
+        {
+          "bytes": 397,
+          "path": "calibration_metrics.json",
+          "sha256": "d4c265d5072d0a35c79551310fd0701f05f567c95bdde36a1785883ebf34fd02"
+        },
+        {
+          "bytes": 36595,
+          "path": "calibration_curve.csv",
+          "sha256": "68ae0b25d17075038433b666165a4e17c4288dde146dfdeecddd4b05def0885e"
+        },
+        {
+          "bytes": 324,
+          "path": "parameters.json",
+          "sha256": "451926138589b7aac8486980ad55a0f5283fbc136e5d131c3e2e34545dae1c73"
+        },
+        {
+          "bytes": 47351,
+          "path": "q1_curve.csv",
+          "sha256": "ab5025eb56c32eecc9060d6d9e6628c6a9773036c5db8077819e472d3b24b459"
+        },
+        {
+          "bytes": 16984,
+          "path": "result.csv",
+          "sha256": "fd554a58e772dba783a0047774ccfbe83d0dfd4320c73330435fb8dcdad198de"
+        },
+        {
+          "bytes": 282,
+          "path": "q1_locations.csv",
+          "sha256": "eb431ec270d26a2640d65cbd79c7162713ce2ce325ac949d33fe8aaeaaad248a"
+        },
+        {
+          "bytes": 482,
+          "path": "q1_metrics.json",
+          "sha256": "f15f9378b0a8c3d29ea5169ffac34e7ae655fa2f3087940c49cac680ede7698f"
+        },
+        {
+          "bytes": 23673,
+          "path": "q2_speed_scan.csv",
+          "sha256": "01f04fcec4f2b3534c27627fa7e4e39cf1ca1439b03a8adea34c9b27eaf46ca5"
+        },
+        {
+          "bytes": 642,
+          "path": "q2_summary.json",
+          "sha256": "13cbf04dbd631f8585561c3ea91b1c463bc9c2b03fc9e6f77f897e09b4baef42"
+        },
+        {
+          "bytes": 52377,
+          "path": "q2_max_speed_curve.csv",
+          "sha256": "615221c9769c8abc7ebb0bd46e37b2676ca52a490bd28340050bda1b726b9bc2"
+        },
+        {
+          "bytes": 47756,
+          "path": "q3_curve.csv",
+          "sha256": "705d6fe22c9e3354afe474c0901a9bad953cca77cd1c32e854e95f0810ac827b"
+        },
+        {
+          "bytes": 47293,
+          "path": "q4_curve.csv",
+          "sha256": "02d21259569c66e56aa3b074ba625dc3c65cb7ae9e81a06fc1c32ed01c390181"
+        },
+        {
+          "bytes": 2748,
+          "path": "optimization_summary.json",
+          "sha256": "ba5ddcc8e1340794b543efabb6aa95b0f77d840085c66dd361219606a036bdf8"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "solve() 正常返回并生成 result.json",
+          "evidence": [],
+          "name": "程序实际完成",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:13:37+08:00",
+      "postprocessed_by": "improvement"
+    },
+    "validation": {
+      "artifacts": [
+        {
+          "bytes": 1120,
+          "path": "validation.json",
+          "sha256": "80ae71c9a07eaf5a3ff9e8b5499c754b23e8d83c2f23458a9d159559e47cf8c4"
+        },
+        {
+          "bytes": 2632,
+          "path": "parameter_sensitivity.csv",
+          "sha256": "28f4cac9865dc7947789f995c67caa1185d6ee149daea1528a2027941de6c1cf"
+        },
+        {
+          "bytes": 319,
+          "path": "time_step_convergence.csv",
+          "sha256": "9f33230f1699938623437a4a355836bb77381b1b06e80180c4c129a53552f782"
+        },
+        {
+          "bytes": 451,
+          "path": "optimizer_repeat.csv",
+          "sha256": "0599d89d17cd88bad227172562ff243f5b14c6b8ac6fb09723e828b4d63eed0c"
+        },
+        {
+          "bytes": 132825,
+          "path": "furnace_analysis.png",
+          "sha256": "ea75764063efe1cc2d9d384a73d01396e7a9547b18fe71722902a7fe39cecd24"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "实验必须有文字解释",
+          "evidence": [],
+          "name": "验证解释",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:14:05+08:00"
+    }
+  },
+  "created_at": "2026-12-01T18:10:03+08:00",
+  "current_stage": "paper",
+  "failures": [
+    {
+      "message": "'str' object has no attribute '__dict__'",
+      "stage": "review",
+      "time": "2026-12-01T18:11:32+08:00",
+      "type": "AttributeError"
+    }
+  ],
+  "run_id": "cumcm2020a-blind",
+  "solver": "2020A",
+  "title": "problem_official",
+  "updated_at": "2026-12-01T18:15:12+08:00"
+}

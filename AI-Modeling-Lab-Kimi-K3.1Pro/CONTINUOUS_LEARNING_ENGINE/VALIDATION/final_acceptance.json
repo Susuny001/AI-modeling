@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-01",
+  "overall": "BASELINE_ACCEPTED_WITH_DECLARED_GAPS",
+  "pytest": {
+    "command": "python -m pytest tests -q",
+    "passed": 23,
+    "failed": 0,
+    "warnings": 3,
+    "warning_type": "Pandas4Warning: xlrd future deprecation"
+  },
+  "doctor": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "method_cards_including_validated": 24,
+    "card_integrity_errors": 0
+  },
+  "runs": [
+    {"run_id": "demo-reg", "completed_stages": 10, "sealed": false},
+    {"run_id": "cumcm2009a-blind", "completed_stages": 10, "sealed": true, "sealed_files": 5, "all_hashes_match": true},
+    {"run_id": "cumcm2020a-blind", "completed_stages": 10, "sealed": true, "sealed_files": 5, "all_hashes_match": true},
+    {"run_id": "cumcm2021b-blind", "completed_stages": 10, "sealed": true, "sealed_files": 5, "all_hashes_match": true}
+  ],
+  "fault_injection": {
+    "solve_failure_archive_and_resume": "PASS",
+    "artifact_hash_invalidation": "PASS",
+    "blind_seal_tamper_block": "PASS",
+    "disallowed_import_and_eval_rejection": "PASS",
+    "missing_llm_configuration_error": "PASS",
+    "duplicate_and_invalid_run_id_rejection": "PASS"
+  },
+  "learning": {
+    "training_problems": 4,
+    "postmortems": 4,
+    "proposals": 3,
+    "active_validated_cards": 3,
+    "award_research_status": "COMPLETED_WITH_GAPS for all three CUMCM problems"
+  },
+  "holdout": {
+    "holdout_id": "HOLDOUT_001",
+    "problem": "2020C",
+    "files": 4,
+    "all_hashes_match": true,
+    "used_for_improvement": false,
+    "final_transfer_test_completed": false
+  },
+  "delivery_archive": {
+    "short_path_extraction": "PASS",
+    "doctor_after_extraction": "PASS",
+    "pytest_after_extraction": 23,
+    "text_line_endings": "LF enforced by .gitattributes"
+  },
+  "not_validated": [
+    "generic LLM end-to-end path",
+    "2020C independent transfer score",
+    "third-party tool same-problem comparison",
+    "national-award-level external review",
+    "submission-ready PDF typesetting"
+  ]
+}

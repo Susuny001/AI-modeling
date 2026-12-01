@@ -1,0 +1,30 @@
+{
+  "catalysts": 21,
+  "missing_by_column": {
+    "acetaldehyde_selectivity_pct": 0,
+    "c4_12_alcohol_selectivity_pct": 0,
+    "c4_selectivity_pct": 0,
+    "c4_yield_pct": 0,
+    "catalyst_id": 0,
+    "co_loading_wtpct": 0,
+    "combination": 0,
+    "cosio2_mass_mg": 0,
+    "ethanol_conversion_pct": 0,
+    "ethanol_ml_min": 0,
+    "ethylene_selectivity_pct": 0,
+    "hap_fraction": 0,
+    "hap_mass_mg": 0,
+    "loading_mode_B": 0,
+    "mass_ratio": 5,
+    "methyl_aromatic_selectivity_pct": 0,
+    "other_selectivity_pct": 0,
+    "source_row": 0,
+    "temperature_C": 0
+  },
+  "rows": 114,
+  "temperature_range_C": [
+    250.0,
+    450.0
+  ],
+  "yield_recomputed_rows": 114
+}

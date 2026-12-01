@@ -1,0 +1,71 @@
+{
+  "checks": [
+    {
+      "detail": "result.json",
+      "evidence": [],
+      "name": "结果 JSON 可解析",
+      "status": "PASS"
+    },
+    {
+      "detail": "所有数值均为有限值",
+      "evidence": [],
+      "name": "数值有限性",
+      "status": "PASS"
+    },
+    {
+      "detail": "7 条主张均有证据路径",
+      "evidence": [],
+      "name": "关键主张可追溯",
+      "status": "PASS"
+    },
+    {
+      "detail": "SHA256=363c6be3fc41bfde2737a14a41a59cf05440ebb40aaae5a73c455131553ced68",
+      "evidence": [],
+      "name": "结果指纹",
+      "status": "PASS"
+    },
+    {
+      "detail": "直接由题面常数重算，差值 0.000e+00 kg·m^2",
+      "evidence": [],
+      "name": "独立复核：等效惯量",
+      "status": "PASS"
+    },
+    {
+      "detail": "三个惯量最大差 0.000e+00；8 种组合中 2 种可行，最小绝对补偿方案一致",
+      "evidence": [],
+      "name": "独立复核：飞轮与补偿",
+      "status": "PASS"
+    },
+    {
+      "detail": "独立代入角减速度，差值 0.000e+00 A",
+      "evidence": [],
+      "name": "独立复核：恒减速度电流",
+      "status": "PASS"
+    },
+    {
+      "detail": "xlrd + SciPy 梯形积分得到 5.576031053%，与结果差 0.000e+00 个百分点",
+      "evidence": [],
+      "name": "独立复核：附表能量误差",
+      "status": "PASS"
+    },
+    {
+      "detail": "独立循环复算；基线/改进能量误差差 0.000e+00/0.000e+00 个百分点，RMSE 差 0.000e+00",
+      "evidence": [],
+      "name": "独立复核：两种离散控制",
+      "status": "PASS"
+    },
+    {
+      "detail": "|1-Kp·h|=0.800<1；仅限推导中声明的完美预测条件",
+      "evidence": [],
+      "name": "独立复核：理想条件离散稳定因子",
+      "status": "PASS"
+    },
+    {
+      "detail": "全部关键数值仍为 CONDITIONAL，不将数字仿真写成物理台架实测或竞赛等级证明",
+      "evidence": [],
+      "name": "结论强度边界",
+      "status": "PASS"
+    }
+  ],
+  "independence": "通用审查直接解析结果文件；专项审查使用独立读取和积分实现，不采信求解器自报状态"
+}

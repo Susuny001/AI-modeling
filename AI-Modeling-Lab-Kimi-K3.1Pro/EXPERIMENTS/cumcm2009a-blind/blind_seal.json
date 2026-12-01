@@ -1,0 +1,32 @@
+{
+  "artifacts": [
+    {
+      "bytes": 3624,
+      "path": "result.json",
+      "sha256": "363c6be3fc41bfde2737a14a41a59cf05440ebb40aaae5a73c455131553ced68"
+    },
+    {
+      "bytes": 12962,
+      "path": "paper.md",
+      "sha256": "9454b52b85b10b915c949d5d2580b8ed5c7ea4b93a2d1c7c76f16a67e117b5aa"
+    },
+    {
+      "bytes": 2183,
+      "path": "review.json",
+      "sha256": "601a8c8372ca340d2824bd56ca0c9dec0d469c375a535996cd9daac22536e3cb"
+    },
+    {
+      "bytes": 5079,
+      "path": "derivation.md",
+      "sha256": "e201e1a3d270614a6377bbccf705c0bf3e8c3b60e66a8febde4cb19896c2e2ec"
+    },
+    {
+      "bytes": 2024,
+      "path": "independent_math_review.json",
+      "sha256": "ef2581342bf90080b51004ab2dc1338612d98ad8fe608dd24cf57c3ea02b0416"
+    }
+  ],
+  "rule": "公开对照不得改写这些文件；事后改进另建实验。",
+  "run_id": "cumcm2009a-blind",
+  "sealed_at": "2026-12-01T17:33:18+08:00"
+}

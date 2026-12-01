@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "bytes": 23624,
+      "path": "BENCHMARKS/CUMCM2020A/C/2020C-中小微企业的信贷决策.docx",
+      "sha256": "d16b3e230eb616ac88ae5d5c172a4434d1814322d158e975c0959c95d49bb67d"
+    },
+    {
+      "bytes": 21273447,
+      "path": "BENCHMARKS/CUMCM2020A/C/附件1：123家有信贷记录企业的相关数据.xlsx",
+      "sha256": "450df5f7184aa43b3b1cddaa4387cceb91d4881a666e667b7c84c480a8b2b600"
+    },
+    {
+      "bytes": 41682618,
+      "path": "BENCHMARKS/CUMCM2020A/C/附件2：302家无信贷记录企业的相关数据.xlsx",
+      "sha256": "1399075d2b39a05da6d7722af16cb96ed322cf13b96dd780d5d42a7686bc634b"
+    },
+    {
+      "bytes": 13576,
+      "path": "BENCHMARKS/CUMCM2020A/C/附件3：银行贷款年利率与客户流失率关系的统计数据.xlsx",
+      "sha256": "abdbdf684b76d2ea2675233662d5e3db346314716ffd911d1389599410624056"
+    }
+  ],
+  "holdout_id": "HOLDOUT_001",
+  "locked_at": "2026-12-01T17:19:54+08:00",
+  "note": "2020C 独立迁移验收；不得用于规则修改或参数选择",
+  "status": "LOCKED",
+  "used_for_improvement": false
+}

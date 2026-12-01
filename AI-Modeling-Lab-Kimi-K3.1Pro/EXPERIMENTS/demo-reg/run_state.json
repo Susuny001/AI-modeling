@@ -1,0 +1,263 @@
+{
+  "blind": false,
+  "comparison_unlocked": false,
+  "completed": {
+    "analysis": {
+      "artifacts": [
+        {
+          "bytes": 432,
+          "path": "analysis.json",
+          "sha256": "7db2b23fe4ace586c158cfd6ddfc54b47cfd23d6f6cd0f70e4c8c68e05510c02"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "已生成 analysis.json",
+          "evidence": [],
+          "name": "题意结构化",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T16:58:05+08:00"
+    },
+    "candidates": {
+      "artifacts": [
+        {
+          "bytes": 490,
+          "path": "candidates.json",
+          "sha256": "94949b8574bf1b2fa6800376be0d0c18f23ab2bfa1f47b5cc1a3e02e2f8d99e8"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "2 个候选",
+          "evidence": [],
+          "name": "候选模型数量",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T16:58:05+08:00"
+    },
+    "derivation": {
+      "artifacts": [
+        {
+          "bytes": 740,
+          "path": "derivation.json",
+          "sha256": "c9d2491fd67d871cd3fcea0d645954e44e999f34647f27f11e6f424044f71f3f"
+        },
+        {
+          "bytes": 228,
+          "path": "derivation.md",
+          "sha256": "9e459fcacad51ca8d12b54dcd3a0c1300baf233fd3ff5a3927fb59b2e98b872d"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "检查符号、假设和推导文本",
+          "evidence": [],
+          "name": "符号与假设",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T16:58:05+08:00"
+    },
+    "improvement": {
+      "artifacts": [
+        {
+          "bytes": 337,
+          "path": "improvement.json",
+          "sha256": "e2feba4e0f48ab749b45a2c1d6bf759074d9ef0ba39758d5fc288e1d3eea114e"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "根据样本外 RMSE 保留 linear 模型；若后续残差呈曲线或异方差，应重新检查条件均值和误差假设，而不是继续盲目加阶数。",
+          "evidence": [],
+          "name": "改进闭环",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T16:58:05+08:00"
+    },
+    "intake": {
+      "artifacts": [
+        {
+          "bytes": 338,
+          "path": "problem.md",
+          "sha256": "f725534f85fcf6a979a70c693224000b7945f397d85a72c8e7addf22c6e3dbfe"
+        },
+        {
+          "bytes": 65,
+          "path": "input.json",
+          "sha256": "3d4d12e6de90c48de3ea20b7f4c55c0cafd3f3e3ec9999916cdd5db379ac9f13"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "158 字符",
+          "evidence": [],
+          "name": "题目非空",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T16:58:05+08:00"
+    },
+    "paper": {
+      "artifacts": [
+        {
+          "bytes": 47,
+          "path": "paper.json",
+          "sha256": "c635ba8b49172ce908c8a0004501f046a2e2677316a823768667f682afb38fdc"
+        },
+        {
+          "bytes": 3114,
+          "path": "paper.md",
+          "sha256": "a5e19fb4c7c512d77552d16eb7323dc6d4d202f8dd54622dabb64a2afcb3b374"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "result.json",
+          "evidence": [],
+          "name": "结果 JSON 可解析",
+          "status": "PASS"
+        },
+        {
+          "detail": "所有数值均为有限值",
+          "evidence": [],
+          "name": "数值有限性",
+          "status": "PASS"
+        },
+        {
+          "detail": "2 条主张均有证据路径",
+          "evidence": [],
+          "name": "关键主张可追溯",
+          "status": "PASS"
+        },
+        {
+          "detail": "SHA256=766b5241f81b44694fa75d9d6b11f503a103eaa1e35de7e9a5c5552ef6439742",
+          "evidence": [],
+          "name": "结果指纹",
+          "status": "PASS"
+        },
+        {
+          "detail": "未发现常见占位符",
+          "evidence": [],
+          "name": "论文占位符",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T17:00:06+08:00"
+    },
+    "research": {
+      "artifacts": [
+        {
+          "bytes": 3542,
+          "path": "research.json",
+          "sha256": "3397e4bc8f051de2ddcae337e773c5cba5a81335b7a0e84998af3c204ee00d62"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "命中 5 张方法卡",
+          "evidence": [],
+          "name": "本地知识检索",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T16:58:05+08:00"
+    },
+    "review": {
+      "artifacts": [
+        {
+          "bytes": 691,
+          "path": "review.json",
+          "sha256": "d06dc45a19e5f13bc2c0d0ddffdf077b17dec0472b53594e729028e727422f89"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "result.json",
+          "evidence": [],
+          "name": "结果 JSON 可解析",
+          "status": "PASS"
+        },
+        {
+          "detail": "所有数值均为有限值",
+          "evidence": [],
+          "name": "数值有限性",
+          "status": "PASS"
+        },
+        {
+          "detail": "2 条主张均有证据路径",
+          "evidence": [],
+          "name": "关键主张可追溯",
+          "status": "PASS"
+        },
+        {
+          "detail": "SHA256=766b5241f81b44694fa75d9d6b11f503a103eaa1e35de7e9a5c5552ef6439742",
+          "evidence": [],
+          "name": "结果指纹",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T17:00:06+08:00"
+    },
+    "solve": {
+      "artifacts": [
+        {
+          "bytes": 5956,
+          "path": "solver_source.py",
+          "sha256": "bb906047fe32b72fc815ee70eb38cab216e9137fa3b13ab84728c47f0289ce94"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "solve() 正常返回并生成 result.json",
+          "evidence": [],
+          "name": "程序实际完成",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T16:58:05+08:00"
+    },
+    "validation": {
+      "artifacts": [
+        {
+          "bytes": 622,
+          "path": "validation.json",
+          "sha256": "e11084b702bc4c1476268c781943cb4fd8fc0fb5c8a159092d013f7a8fd2f8d5"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "实验必须有文字解释",
+          "evidence": [],
+          "name": "验证解释",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T16:58:05+08:00"
+    }
+  },
+  "created_at": "2026-12-01T16:58:00+08:00",
+  "current_stage": "paper",
+  "failures": [
+    {
+      "message": "review 存在 FAIL，不能标记完成",
+      "stage": "review",
+      "time": "2026-12-01T16:58:05+08:00",
+      "type": "ValueError"
+    },
+    {
+      "message": "review 存在 FAIL，不能标记完成",
+      "stage": "review",
+      "time": "2026-12-01T16:58:16+08:00",
+      "type": "ValueError"
+    }
+  ],
+  "run_id": "demo-reg",
+  "solver": "demo",
+  "title": "demo_problem",
+  "updated_at": "2026-12-01T17:00:06+08:00"
+}

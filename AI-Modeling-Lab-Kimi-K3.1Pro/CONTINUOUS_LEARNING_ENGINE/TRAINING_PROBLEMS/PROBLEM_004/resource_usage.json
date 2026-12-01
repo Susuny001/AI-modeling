@@ -1,0 +1,8 @@
+{
+  "accounting_limit": "generic 的 token 数需由适配器实际返回，未知时保持 null，不估算冒充测量。",
+  "compute_scope": "本地 CPU；内置演示与注册赛题求解器不使用 GPU/付费 API",
+  "historical_failures": 2,
+  "llm_calls": 0,
+  "stages_executed_or_reused": 10,
+  "wall_seconds": 179.0
+}

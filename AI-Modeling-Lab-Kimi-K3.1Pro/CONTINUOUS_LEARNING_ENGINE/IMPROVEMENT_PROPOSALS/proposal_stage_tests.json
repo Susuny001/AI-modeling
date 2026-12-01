@@ -1,0 +1,9 @@
+{
+  "problem": "2009A正式运行在改进阶段因漏导入read_json中断；事后审查又发现重复执行改进会重复追加C6/C7主张。仅做模块导入或最终论文检查不能覆盖后期阶段故障。",
+  "evidence": "FAILURE_ARCHIVE/PROBLEM_002_001.json记录NameError；tests/test_solver_stage_smoke.py实际调用2009A求解与改进，并连续执行改进两次，检查7条主张不重复且数值结果不变。全项目14项测试通过。",
+  "scope": "本地注册的确定性专项求解器；正式运行前的阶段级冒烟测试，以及可从指定阶段恢复、可能重复写入结果的后处理函数。",
+  "out_of_scope": "不能据此证明通用LLM求解器、远程API、任意新题数值正确或硬件实验有效；不替代每题独立的数学审查。",
+  "validation_plan": "在临时目录实际运行2009A solve和improve，显式按引擎合同写入result.json；连续执行两次improve，比较完整结果并检查C6/C7各一条；运行全项目pytest检查原有恢复、学习和知识门禁未破坏。",
+  "regression_tags": ["solver_contract", "stage_recovery", "idempotence", "2009A"],
+  "implementation": "CORE/modeling_lab/benchmark_solvers.py在追加C6/C7前先移除同ID旧主张；新增tests/test_solver_stage_smoke.py。"
+}

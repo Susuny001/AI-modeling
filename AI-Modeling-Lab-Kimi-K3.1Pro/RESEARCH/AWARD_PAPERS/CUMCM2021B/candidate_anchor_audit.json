@@ -1,0 +1,38 @@
+[
+  {
+    "catalyst_id": "A3",
+    "observed_temp_max": 450.0,
+    "observed_temp_min": 250.0,
+    "predicted_c4_selectivity_pct": 58.34401197604791,
+    "predicted_c4_yield_pct": 54.21390305828358,
+    "predicted_conversion_pct": 92.92110916290797,
+    "scope": "all",
+    "temperature_C": 450.0,
+    "anchor_temperature": 450.0,
+    "anchor_observed_value": 43.118441667406906,
+    "predicted_minus_anchor": 11.095461390876672,
+    "absolute_anchor_deviation": 11.095461390876672,
+    "temperature_endpoint": true,
+    "recommendation_class": "EXPLORATION",
+    "requires_experiment": true,
+    "audit_rule": "端点或|预测-锚点|>5时只列探索；所有候选均需实验"
+  },
+  {
+    "catalyst_id": "A2",
+    "observed_temp_max": 350.0,
+    "observed_temp_min": 250.0,
+    "predicted_c4_selectivity_pct": 39.79897024000002,
+    "predicted_c4_yield_pct": 27.863983223194317,
+    "predicted_conversion_pct": 70.01181953996785,
+    "scope": "below350",
+    "temperature_C": 349.8,
+    "anchor_temperature": 350.0,
+    "anchor_observed_value": 26.54080463653922,
+    "predicted_minus_anchor": 1.3231785866550965,
+    "absolute_anchor_deviation": 1.3231785866550965,
+    "temperature_endpoint": false,
+    "recommendation_class": "MODEL_CANDIDATE",
+    "requires_experiment": true,
+    "audit_rule": "端点或|预测-锚点|>5时只列探索；所有候选均需实验"
+  }
+]

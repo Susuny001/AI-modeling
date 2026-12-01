@@ -1,0 +1,119 @@
+{
+  "algorithm": "SymPy 可复核的解析式由 NumPy 求值；飞轮子集穷举；实测能量用梯形积分；离散控制用 10 ms 显式欧拉逐步推进，所有表由官方 XLS 快照计算。",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "evidence_paths": [
+        "q1q2_flywheels.csv"
+      ],
+      "status": "CONDITIONAL",
+      "text": "第1问等效转动惯量",
+      "unit": "kg·m^2",
+      "value": 51.998886
+    },
+    {
+      "claim_id": "C2",
+      "evidence_paths": [
+        "q1q2_flywheels.csv"
+      ],
+      "status": "CONDITIONAL",
+      "text": "第2问最小绝对补偿方案的补偿惯量",
+      "unit": "kg·m^2",
+      "value": 11.990574
+    },
+    {
+      "claim_id": "C3",
+      "evidence_paths": [
+        "q3_current.csv"
+      ],
+      "status": "CONDITIONAL",
+      "text": "第3问所选方案的驱动电流",
+      "unit": "A",
+      "value": 174.687844
+    },
+    {
+      "claim_id": "C4",
+      "evidence_paths": [
+        "q4_evaluation.csv",
+        "q4_measured_with_target.csv"
+      ],
+      "status": "CONDITIONAL",
+      "text": "第4问附表原方法相对能量误差",
+      "unit": "%",
+      "value": 5.576031
+    },
+    {
+      "claim_id": "C5",
+      "evidence_paths": [
+        "q5_baseline_control.csv",
+        "q5_baseline_metrics.json"
+      ],
+      "status": "CONDITIONAL",
+      "text": "第5问前一转矩前馈的仿真相对能量误差",
+      "unit": "%",
+      "value": 0.044046
+    },
+    {
+      "claim_id": "C6",
+      "evidence_paths": [
+        "q6_improved_control.csv",
+        "improvement_metrics.json",
+        "control_comparison.csv"
+      ],
+      "status": "CONDITIONAL",
+      "text": "第6问预测加反馈的仿真相对能量误差",
+      "unit": "%",
+      "value": 5e-06
+    },
+    {
+      "claim_id": "C7",
+      "evidence_paths": [
+        "q6_improved_control.csv",
+        "control_comparison.csv"
+      ],
+      "status": "CONDITIONAL",
+      "text": "第6问改进方法的转速跟踪 RMSE",
+      "unit": "rad/s",
+      "value": 0.000217
+    }
+  ],
+  "metrics": {
+    "baseline_control": {
+      "energy_error_J": 22.26717731586541,
+      "final_speed_error_rad_s": -0.0194419642857504,
+      "max_abs_current_A": 120.859375,
+      "max_abs_speed_error_rad_s": 0.019925595238113658,
+      "relative_energy_error_percent": 0.04404587906985062,
+      "road_brake_energy_J": 50554.507677217145,
+      "speed_rmse_rad_s": 0.01774486388360356,
+      "test_brake_energy_J": 50532.24049990128
+    },
+    "constant_deceleration_current_A": 174.68784444832224,
+    "equivalent_inertia_kg_m2": 51.9988857142857,
+    "flywheel_inertias_kg_m2": [
+      30.008312071352858,
+      60.016624142705716,
+      120.03324828541143
+    ],
+    "improved_control": {
+      "energy_error_J": -0.002380651014391333,
+      "final_speed_error_rad_s": -0.00010269696297982023,
+      "max_abs_current_A": 123.12999109323557,
+      "max_abs_speed_error_rad_s": 0.0007848877384901698,
+      "relative_energy_error_percent": 4.709077634760936e-06,
+      "road_brake_energy_J": 50554.507677217145,
+      "speed_rmse_rad_s": 0.0002165090109756132,
+      "test_brake_energy_J": 50554.51005786816
+    },
+    "original_method": {
+      "energy_error_J": 2907.9113512203767,
+      "max_abs_speed_error_rad_s": 1.6651024086217205,
+      "relative_energy_error_percent": 5.576031053320989,
+      "road_energy_J": 52150.20008700407,
+      "speed_rmse_rad_s": 0.6579758717269075,
+      "test_energy_J": 49242.288735783695
+    },
+    "selected_compensation_kg_m2": 11.990573642932837,
+    "selected_mechanical_inertia_kg_m2": 40.00831207135286
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "detail": "468 行；时间 0～4.67 s；统一步长 0.01 s；无缺失。",
+      "name": "原始数据完整性",
+      "status": "PASS"
+    },
+    {
+      "detail": "平动动能与转动能量的绝对差 0.000e+00 J（在同一初速度下）。",
+      "name": "第1问能量恒等式",
+      "status": "PASS"
+    },
+    {
+      "detail": "实际完成 16 组无噪声控制仿真与 180 组噪声重复实验。",
+      "name": "第5～6问参数扫描",
+      "status": "PASS"
+    },
+    {
+      "detail": "基线能量误差 0.044046%，Kp=20、alpha=1 时为 0.000005%；转速 RMSE 分别为 0.017745 与 0.000217 rad/s。",
+      "name": "改进对照",
+      "status": "PASS"
+    }
+  ],
+  "interpretation": "第4问同时报告能量误差和全过程转速偏差；第5～6问以同一实测转矩序列驱动路试/台架两个动力学模型。无噪声下基线与改进能量误差分别为 0.044046% 和 0.000005%。参数扫描和噪声重复实验只说明本数据、本离散假设下的局部敏感性，不证明任意工况稳定。\n\n![转速、转速误差和电流对照](control_comparison.png)",
+  "nominal_improved": {
+    "energy_error_J": -0.002380651014391333,
+    "final_speed_error_rad_s": -0.00010269696297982023,
+    "max_abs_current_A": 123.12999109323557,
+    "max_abs_speed_error_rad_s": 0.0007848877384901698,
+    "relative_energy_error_percent": 4.709077634760936e-06,
+    "road_brake_energy_J": 50554.507677217145,
+    "speed_rmse_rad_s": 0.0002165090109756132,
+    "test_brake_energy_J": 50554.51005786816
+  },
+  "robustness_rows": 180,
+  "sensitivity_rows": 16
+}

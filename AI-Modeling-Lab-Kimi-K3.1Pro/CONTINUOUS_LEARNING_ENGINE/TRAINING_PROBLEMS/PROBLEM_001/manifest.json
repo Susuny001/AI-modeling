@@ -1,0 +1,20 @@
+{
+  "blind": false,
+  "experiment_path": "EXPERIMENTS/demo-reg",
+  "mode": "full",
+  "problem_id": "PROBLEM_001",
+  "problem_sha256": "f725534f85fcf6a979a70c693224000b7945f397d85a72c8e7addf22c6e3dbfe",
+  "registered_at": "2026-12-01T17:20:12+08:00",
+  "resource_usage": {
+    "accounting_limit": "generic 的 token 数需由适配器实际返回，未知时保持 null，不估算冒充测量。",
+    "compute_scope": "本地 CPU；内置演示与注册赛题求解器不使用 GPU/付费 API",
+    "historical_failures": 2,
+    "llm_calls": 0,
+    "stages_executed_or_reused": 10,
+    "wall_seconds": 126.0
+  },
+  "run_id": "demo-reg",
+  "status": "COMPLETED",
+  "title": "demo_problem",
+  "updated_at": "2026-12-01T17:20:12+08:00"
+}

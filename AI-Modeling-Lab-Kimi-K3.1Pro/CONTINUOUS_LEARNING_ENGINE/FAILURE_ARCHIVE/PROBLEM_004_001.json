@@ -1,0 +1,11 @@
+{
+  "error_type": "ValueError",
+  "evidence_path": "EXPERIMENTS/cumcm2021b-blind/run_state.json",
+  "message": "无法解析第56行催化剂组合：50mg 1wt%Co/SiO2+  90mg石英砂-乙醇浓度1.68ml/min，无HAP",
+  "problem_id": "PROBLEM_004",
+  "root_cause": "待复盘确认；不得仅凭错误文本自动宣称根因。",
+  "run_id": "cumcm2021b-blind",
+  "stage": "solve",
+  "status": "RAW_FAILURE",
+  "time": "2026-12-01T18:23:17+08:00"
+}

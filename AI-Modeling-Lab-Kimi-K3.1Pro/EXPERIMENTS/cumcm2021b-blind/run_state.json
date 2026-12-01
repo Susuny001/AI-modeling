@@ -1,0 +1,412 @@
+{
+  "blind": true,
+  "comparison_unlocked": true,
+  "completed": {
+    "analysis": {
+      "artifacts": [
+        {
+          "bytes": 1024,
+          "path": "analysis.json",
+          "sha256": "4317178c5f90b738aec8fb7c28b94d07ba1af458025dcbfc819b722eeae6fb6a"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "已生成 analysis.json",
+          "evidence": [],
+          "name": "题意结构化",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:23:17+08:00"
+    },
+    "candidates": {
+      "artifacts": [
+        {
+          "bytes": 1076,
+          "path": "candidates.json",
+          "sha256": "b58e72e1b52b258112dce8dc0c2b70b6acdb70475571af8df4b98ac38d8d970a"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "3 个候选",
+          "evidence": [],
+          "name": "候选模型数量",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:23:17+08:00"
+    },
+    "derivation": {
+      "artifacts": [
+        {
+          "bytes": 4742,
+          "path": "derivation.json",
+          "sha256": "f8b41bc183179b7fc7689c1b327d556aae43a15464ad7a31735533aaba1fe79c"
+        },
+        {
+          "bytes": 3145,
+          "path": "derivation.md",
+          "sha256": "f3a3686a5b7598e7cc35283dda99091b9c5b21ab0a1c488e5f822721a18caa32"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "检查符号、假设和推导文本",
+          "evidence": [],
+          "name": "符号与假设",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:23:17+08:00"
+    },
+    "improvement": {
+      "artifacts": [
+        {
+          "bytes": 618,
+          "path": "improvement.json",
+          "sha256": "81a937984d55725de7142d33b7169e9e8cd2dad2ce41a9a86b168c42572ab70c"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "结果分为实测和预测两层：全温区实测最高44.728060%，低于350°C实测最高17.264309%；局部模型另给出待实验候选。新增5点优先覆盖高收益/高分歧及高分歧补盲组合。",
+          "evidence": [],
+          "name": "改进闭环",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:25:57+08:00"
+    },
+    "intake": {
+      "artifacts": [
+        {
+          "bytes": 1670,
+          "path": "problem.md",
+          "sha256": "bc6618fdc0c6fdf53de75eccf8b9e89e4758ad5f6bc126f26cb4a2ae82ff4a17"
+        },
+        {
+          "bytes": 73,
+          "path": "input.json",
+          "sha256": "1dca6050a09aee60bd83f896e7fa6fd023f25cf666e9738192fa476dba613b86"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "712 字符",
+          "evidence": [],
+          "name": "题目非空",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:23:17+08:00"
+    },
+    "paper": {
+      "artifacts": [
+        {
+          "bytes": 47,
+          "path": "paper.json",
+          "sha256": "c635ba8b49172ce908c8a0004501f046a2e2677316a823768667f682afb38fdc"
+        },
+        {
+          "bytes": 10528,
+          "path": "paper.md",
+          "sha256": "c8520eb66499364649f78f9f8424d072820b14113f4295aa2b8f3788c90f9ad8"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "result.json",
+          "evidence": [],
+          "name": "结果 JSON 可解析",
+          "status": "PASS"
+        },
+        {
+          "detail": "所有数值均为有限值",
+          "evidence": [],
+          "name": "数值有限性",
+          "status": "PASS"
+        },
+        {
+          "detail": "7 条主张均有证据路径",
+          "evidence": [],
+          "name": "关键主张可追溯",
+          "status": "PASS"
+        },
+        {
+          "detail": "SHA256=cbc8cabf6c8151a2a4c87d6b53dc8217db7eb7de5a8d6e44057c6a8930e2d171",
+          "evidence": [],
+          "name": "结果指纹",
+          "status": "PASS"
+        },
+        {
+          "detail": "未发现常见占位符",
+          "evidence": [],
+          "name": "论文占位符",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:25:57+08:00"
+    },
+    "research": {
+      "artifacts": [
+        {
+          "bytes": 4507,
+          "path": "research.json",
+          "sha256": "39ddf9b692ef772d309134e91df21d34462d256b96237c9a12ae85a0df15fd82"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "命中 5 张方法卡",
+          "evidence": [],
+          "name": "本地知识检索",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:23:17+08:00"
+    },
+    "review": {
+      "artifacts": [
+        {
+          "bytes": 1353,
+          "path": "review.json",
+          "sha256": "9dea32ef0aa907470812371ac8a0e33dcd32e624660c77eb33f2032f1dbb50cf"
+        },
+        {
+          "bytes": 757,
+          "path": "independent_math_review.json",
+          "sha256": "e8452277b657d4faf27da3507aeaad5837f6171c628686fc4e9ac4643ac6b12f"
+        },
+        {
+          "bytes": 483,
+          "path": "independent_math_review.md",
+          "sha256": "08f5094d601a641bfe581c8c6e68ff1933f49fbe37e08a3ae90cf9014016f168"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "result.json",
+          "evidence": [],
+          "name": "结果 JSON 可解析",
+          "status": "PASS"
+        },
+        {
+          "detail": "所有数值均为有限值",
+          "evidence": [],
+          "name": "数值有限性",
+          "status": "PASS"
+        },
+        {
+          "detail": "7 条主张均有证据路径",
+          "evidence": [],
+          "name": "关键主张可追溯",
+          "status": "PASS"
+        },
+        {
+          "detail": "SHA256=cbc8cabf6c8151a2a4c87d6b53dc8217db7eb7de5a8d6e44057c6a8930e2d171",
+          "evidence": [],
+          "name": "结果指纹",
+          "status": "PASS"
+        },
+        {
+          "detail": "直接从clean_data两列重乘，最高为A3/400.0°C/44.728059776%。",
+          "evidence": [],
+          "name": "独立复核：114行收率与总最优",
+          "status": "PASS"
+        },
+        {
+          "detail": "排除所有T>=350°C记录后重排，最高为A2/325.0°C。",
+          "evidence": [],
+          "name": "独立复核：低于350°C最优",
+          "status": "PASS"
+        },
+        {
+          "detail": "独立读取计划文件为5行；详细不重复检查见validation.json。",
+          "evidence": [],
+          "name": "独立复核：新实验唯一性",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:25:57+08:00"
+    },
+    "solve": {
+      "artifacts": [
+        {
+          "bytes": 6138,
+          "path": "result.json",
+          "sha256": "cbc8cabf6c8151a2a4c87d6b53dc8217db7eb7de5a8d6e44057c6a8930e2d171"
+        },
+        {
+          "bytes": 32126,
+          "path": "solver_source.py",
+          "sha256": "0f00f11c6144c6afb07882953b79a9816cc103149e8934d9a53581ca67cb9f4d"
+        },
+        {
+          "bytes": 20897,
+          "path": "source_attachment1.xlsx",
+          "sha256": "de8e67e2c3fafb703553cb20e46f1a6db7109c5039bd50fd450c1e093a7080a3"
+        },
+        {
+          "bytes": 11200,
+          "path": "source_attachment2.xlsx",
+          "sha256": "9aa92011182076833ced7cc47b57c57875a85ed8fb2b8edd2b1f66dd3c10ac82"
+        },
+        {
+          "bytes": 283,
+          "path": "sources.json",
+          "sha256": "07bb70892d55ab1509312c91b138cf0b76ac43af37ede63640526f74ff077da6"
+        },
+        {
+          "bytes": 18741,
+          "path": "clean_data.csv",
+          "sha256": "c903c78ed0d771750539a4c1c3d1cceea3f3af807eaaf44c5ca16792e4b70fd2"
+        },
+        {
+          "bytes": 681,
+          "path": "data_profile.json",
+          "sha256": "d694e914b543fb4d07921bb5dae461c9134b0dbf7573819d6a1b07725a2d52c3"
+        },
+        {
+          "bytes": 17228,
+          "path": "q1_group_temperature_models.csv",
+          "sha256": "bdf6dedea18a88ad96dbaa58aab7af0d80b5f1632ce12e8e90066c312f2421d5"
+        },
+        {
+          "bytes": 9847,
+          "path": "q1_group_model_parameters.json",
+          "sha256": "6e7bcdd40944137dcd4931fcb32186c6a4c7cddbc45f24bd8e156e85d53cc04d"
+        },
+        {
+          "bytes": 710,
+          "path": "q1_stability_data.csv",
+          "sha256": "b8f6f311f81fb3b40fc3424912706f55498023c0eb6b355845dcdf1c93610aa4"
+        },
+        {
+          "bytes": 905,
+          "path": "q1_stability_summary.json",
+          "sha256": "5435655200825802ff29f79601466599df70a9d12818cbd7f8d0d82d1309ed1a"
+        },
+        {
+          "bytes": 565,
+          "path": "q2_group_cross_validation.csv",
+          "sha256": "ad12123a08cf6131403321381770b045579938a6a9983bb2a99d7cb4d750359d"
+        },
+        {
+          "bytes": 124,
+          "path": "q2_selected_models.json",
+          "sha256": "8cde49b905df9a51380bd81293093075fbb511b5128a4e6eef2325882144201f"
+        },
+        {
+          "bytes": 2127,
+          "path": "q2_permutation_importance.csv",
+          "sha256": "74b7f56811b4e1395ace5f63896065c8ed34b8c828dbb8f043883a129ddae80e"
+        },
+        {
+          "bytes": 3661,
+          "path": "q3_local_model_candidates.csv",
+          "sha256": "247ce2a2205f0b2f304918f278b404418b0a3b7e9a3e5aea81c8d143c9a47294"
+        },
+        {
+          "bytes": 1302,
+          "path": "q3_recommendations.json",
+          "sha256": "a9692d09c56632703483634a48fa79bc482f4a8e290f3ab35103b3cfc67fbe95"
+        },
+        {
+          "bytes": 7713,
+          "path": "q4_candidate_scores.csv",
+          "sha256": "a7a5c78a2370aebb1379ff2d49141517539d744c8d51f8200c1959058e840b3d"
+        },
+        {
+          "bytes": 941,
+          "path": "q4_five_experiments.csv",
+          "sha256": "fd0d0fa743c77a05b8735528be7c8c29f37e4ef4f08b2ae948f66a7828835b67"
+        },
+        {
+          "bytes": 9205,
+          "path": "q2_oof_ethanol_conversion_pct_quadratic_ridge.csv",
+          "sha256": "a9fd4a387b99ceddd91752fbed8f937fb0f355f50bc3cab99a6459494c7d1cb4"
+        },
+        {
+          "bytes": 8992,
+          "path": "q2_oof_ethanol_conversion_pct_random_forest.csv",
+          "sha256": "b7ce148daec06613351fe59f45150a210676fd0bfae99aea2e0f2a439e18bf2b"
+        },
+        {
+          "bytes": 7952,
+          "path": "q2_oof_c4_selectivity_pct_quadratic_ridge.csv",
+          "sha256": "c53b980645f2a1247a67c31d3c7f1be9daac46fb67b027dfe2243b15a60d4faf"
+        },
+        {
+          "bytes": 7707,
+          "path": "q2_oof_c4_selectivity_pct_random_forest.csv",
+          "sha256": "92d435dba8963234d6ff7e50e96e7e781cd25bba0b087bc593e82784e3fc2b1a"
+        },
+        {
+          "bytes": 9515,
+          "path": "q2_oof_c4_yield_pct_quadratic_ridge.csv",
+          "sha256": "c98e69cc84ef27768fbc9452a102c3c7937092dbac5af099653f0988526261cb"
+        },
+        {
+          "bytes": 9347,
+          "path": "q2_oof_c4_yield_pct_random_forest.csv",
+          "sha256": "1dadf28322eea5a52eee56ef2db2cc991a8198c8624cd14fa75c2662adbcb011"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "solve() 正常返回并生成 result.json",
+          "evidence": [],
+          "name": "程序实际完成",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:25:57+08:00",
+      "postprocessed_by": "improvement"
+    },
+    "validation": {
+      "artifacts": [
+        {
+          "bytes": 1064,
+          "path": "validation.json",
+          "sha256": "1977280c86a8bc99cfbd5ed443035f2a9871bd8b7cab6f70c535a54684239b9b"
+        },
+        {
+          "bytes": 192441,
+          "path": "catalysis_analysis.png",
+          "sha256": "2b9cf658ae778841dc7548d1840b7abe9bc0bf6547a3f9f716b08e76988f0103"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "实验必须有文字解释",
+          "evidence": [],
+          "name": "验证解释",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T18:25:57+08:00"
+    }
+  },
+  "created_at": "2026-12-01T18:22:58+08:00",
+  "current_stage": "paper",
+  "failures": [
+    {
+      "message": "无法解析第56行催化剂组合：50mg 1wt%Co/SiO2+  90mg石英砂-乙醇浓度1.68ml/min，无HAP",
+      "stage": "solve",
+      "time": "2026-12-01T18:23:17+08:00",
+      "type": "ValueError"
+    },
+    {
+      "message": "Length of values (5) does not match length of index (8)",
+      "stage": "solve",
+      "time": "2026-12-01T18:25:00+08:00",
+      "type": "ValueError"
+    }
+  ],
+  "run_id": "cumcm2021b-blind",
+  "solver": "2021B",
+  "title": "problem_official",
+  "updated_at": "2026-12-01T18:37:26+08:00"
+}

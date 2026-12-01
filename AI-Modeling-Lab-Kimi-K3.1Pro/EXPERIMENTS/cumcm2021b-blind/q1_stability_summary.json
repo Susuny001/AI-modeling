@@ -1,0 +1,29 @@
+{
+  "c4_selectivity_pct": {
+    "R2": 0.04641867246991772,
+    "first": 39.9,
+    "intercept": 38.58078083394708,
+    "last": 39.04,
+    "p_value_slope": 0.6426704272450666,
+    "relative_change_pct": -2.1553884711779436,
+    "slope_percentage_points_per_min": 0.0027535267123675804
+  },
+  "c4_yield_pct": {
+    "R2": 0.8574799057843276,
+    "first": 17.375408039622677,
+    "intercept": 16.52967880275009,
+    "last": 11.675305748131183,
+    "p_value_slope": 0.002748306006468884,
+    "relative_change_pct": -32.80557370792702,
+    "slope_percentage_points_per_min": -0.019887961097774274
+  },
+  "ethanol_conversion_pct": {
+    "R2": 0.932923208874189,
+    "first": 43.5473885704829,
+    "intercept": 42.67093266506198,
+    "last": 29.9060085761557,
+    "p_value_slope": 0.00040551538823684,
+    "relative_change_pct": -31.3253686205504,
+    "slope_percentage_points_per_min": -0.05276089490112134
+  }
+}

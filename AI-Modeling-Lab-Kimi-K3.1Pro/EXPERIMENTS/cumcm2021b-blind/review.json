@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "detail": "result.json",
+      "evidence": [],
+      "name": "结果 JSON 可解析",
+      "status": "PASS"
+    },
+    {
+      "detail": "所有数值均为有限值",
+      "evidence": [],
+      "name": "数值有限性",
+      "status": "PASS"
+    },
+    {
+      "detail": "7 条主张均有证据路径",
+      "evidence": [],
+      "name": "关键主张可追溯",
+      "status": "PASS"
+    },
+    {
+      "detail": "SHA256=cbc8cabf6c8151a2a4c87d6b53dc8217db7eb7de5a8d6e44057c6a8930e2d171",
+      "evidence": [],
+      "name": "结果指纹",
+      "status": "PASS"
+    },
+    {
+      "detail": "直接从clean_data两列重乘，最高为A3/400.0°C/44.728059776%。",
+      "evidence": [],
+      "name": "独立复核：114行收率与总最优",
+      "status": "PASS"
+    },
+    {
+      "detail": "排除所有T>=350°C记录后重排，最高为A2/325.0°C。",
+      "evidence": [],
+      "name": "独立复核：低于350°C最优",
+      "status": "PASS"
+    },
+    {
+      "detail": "独立读取计划文件为5行；详细不重复检查见validation.json。",
+      "evidence": [],
+      "name": "独立复核：新实验唯一性",
+      "status": "PASS"
+    }
+  ],
+  "independence": "通用审查直接解析结果文件；专项审查使用独立读取和积分实现，不采信求解器自报状态"
+}

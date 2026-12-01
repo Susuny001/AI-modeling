@@ -1,0 +1,395 @@
+{
+  "blind": true,
+  "comparison_unlocked": true,
+  "completed": {
+    "analysis": {
+      "artifacts": [
+        {
+          "bytes": 1302,
+          "path": "analysis.json",
+          "sha256": "e3bc43d7f5ebc9d6652d4a40936d63880012386eabc0cc0688745b6a844763f7"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "已生成 analysis.json",
+          "evidence": [],
+          "name": "题意结构化",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T17:27:24+08:00"
+    },
+    "candidates": {
+      "artifacts": [
+        {
+          "bytes": 1227,
+          "path": "candidates.json",
+          "sha256": "be0fa004c22f10e09f62df969d62e6abb03b18e0a7adcfc51a9cb2a8b969aa2d"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "3 个候选",
+          "evidence": [],
+          "name": "候选模型数量",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T17:27:24+08:00"
+    },
+    "derivation": {
+      "artifacts": [
+        {
+          "bytes": 7340,
+          "path": "derivation.json",
+          "sha256": "3f1c7365cd1dac700279453a67f086c71adb5fac8577a4a59d56c60ff55b859e"
+        },
+        {
+          "bytes": 5079,
+          "path": "derivation.md",
+          "sha256": "e201e1a3d270614a6377bbccf705c0bf3e8c3b60e66a8febde4cb19896c2e2ec"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "检查符号、假设和推导文本",
+          "evidence": [],
+          "name": "符号与假设",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T17:27:24+08:00"
+    },
+    "improvement": {
+      "artifacts": [
+        {
+          "bytes": 762,
+          "path": "improvement.json",
+          "sha256": "4c48331b8e68c856a0531a7ce533d6aae654de2e5ff11bc926c09ce9e781d41b"
+        },
+        {
+          "bytes": 50825,
+          "path": "q6_improved_control.csv",
+          "sha256": "afb3bdd105bb469f507bdcd168040ba2a455e639d5b3b880b9e1830f4648258a"
+        },
+        {
+          "bytes": 389,
+          "path": "improvement_metrics.json",
+          "sha256": "14302e9587e327db420ecd52c27434e37d37378de801777c3755dcc39753daf5"
+        },
+        {
+          "bytes": 537,
+          "path": "control_comparison.csv",
+          "sha256": "e753857e0918d33387d63d33d9a7f99e19ae98febaaed5de2ef483817706422a"
+        },
+        {
+          "bytes": 3624,
+          "path": "result.json",
+          "sha256": "363c6be3fc41bfde2737a14a41a59cf05440ebb40aaae5a73c455131553ced68"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "第5问的一拍滞后由转矩线性预测修正，并加入 Kp=20 s^-1 的转速差反馈。重新计算后，能量误差下降 0.044041 个百分点，转速 RMSE 下降 0.017528 rad/s；完整新旧结果见 control_comparison.csv。",
+          "evidence": [],
+          "name": "改进闭环",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T17:31:10+08:00"
+    },
+    "intake": {
+      "artifacts": [
+        {
+          "bytes": 5328,
+          "path": "problem.md",
+          "sha256": "1f76bdd42a8a0d2a4f8bc5228f4c5d74a7c4107dc73115139d8298798eeeaa0c"
+        },
+        {
+          "bytes": 73,
+          "path": "input.json",
+          "sha256": "6ed209e3632e178ddebca2b1d402177fe4565577a15f8b800fca1eddecfef76f"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "1950 字符",
+          "evidence": [],
+          "name": "题目非空",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T17:27:24+08:00"
+    },
+    "paper": {
+      "artifacts": [
+        {
+          "bytes": 47,
+          "path": "paper.json",
+          "sha256": "c635ba8b49172ce908c8a0004501f046a2e2677316a823768667f682afb38fdc"
+        },
+        {
+          "bytes": 12962,
+          "path": "paper.md",
+          "sha256": "9454b52b85b10b915c949d5d2580b8ed5c7ea4b93a2d1c7c76f16a67e117b5aa"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "result.json",
+          "evidence": [],
+          "name": "结果 JSON 可解析",
+          "status": "PASS"
+        },
+        {
+          "detail": "所有数值均为有限值",
+          "evidence": [],
+          "name": "数值有限性",
+          "status": "PASS"
+        },
+        {
+          "detail": "7 条主张均有证据路径",
+          "evidence": [],
+          "name": "关键主张可追溯",
+          "status": "PASS"
+        },
+        {
+          "detail": "SHA256=363c6be3fc41bfde2737a14a41a59cf05440ebb40aaae5a73c455131553ced68",
+          "evidence": [],
+          "name": "结果指纹",
+          "status": "PASS"
+        },
+        {
+          "detail": "未发现常见占位符",
+          "evidence": [],
+          "name": "论文占位符",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T17:31:11+08:00"
+    },
+    "research": {
+      "artifacts": [
+        {
+          "bytes": 5049,
+          "path": "research.json",
+          "sha256": "19e379a20e729f44e7792f0f6915c451c9cf85f26b9325d369ea70aba5c31787"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "命中 5 张方法卡",
+          "evidence": [],
+          "name": "本地知识检索",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T17:27:24+08:00"
+    },
+    "review": {
+      "artifacts": [
+        {
+          "bytes": 2183,
+          "path": "review.json",
+          "sha256": "601a8c8372ca340d2824bd56ca0c9dec0d469c375a535996cd9daac22536e3cb"
+        },
+        {
+          "bytes": 2024,
+          "path": "independent_math_review.json",
+          "sha256": "ef2581342bf90080b51004ab2dc1338612d98ad8fe608dd24cf57c3ea02b0416"
+        },
+        {
+          "bytes": 972,
+          "path": "independent_math_review.md",
+          "sha256": "7daa5f0085209b8fac9f8ee988c6265c6c79be8b4c1eaa9b20e54e6921f5e484"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "result.json",
+          "evidence": [],
+          "name": "结果 JSON 可解析",
+          "status": "PASS"
+        },
+        {
+          "detail": "所有数值均为有限值",
+          "evidence": [],
+          "name": "数值有限性",
+          "status": "PASS"
+        },
+        {
+          "detail": "7 条主张均有证据路径",
+          "evidence": [],
+          "name": "关键主张可追溯",
+          "status": "PASS"
+        },
+        {
+          "detail": "SHA256=363c6be3fc41bfde2737a14a41a59cf05440ebb40aaae5a73c455131553ced68",
+          "evidence": [],
+          "name": "结果指纹",
+          "status": "PASS"
+        },
+        {
+          "detail": "直接由题面常数重算，差值 0.000e+00 kg·m^2",
+          "evidence": [],
+          "name": "独立复核：等效惯量",
+          "status": "PASS"
+        },
+        {
+          "detail": "三个惯量最大差 0.000e+00；8 种组合中 2 种可行，最小绝对补偿方案一致",
+          "evidence": [],
+          "name": "独立复核：飞轮与补偿",
+          "status": "PASS"
+        },
+        {
+          "detail": "独立代入角减速度，差值 0.000e+00 A",
+          "evidence": [],
+          "name": "独立复核：恒减速度电流",
+          "status": "PASS"
+        },
+        {
+          "detail": "xlrd + SciPy 梯形积分得到 5.576031053%，与结果差 0.000e+00 个百分点",
+          "evidence": [],
+          "name": "独立复核：附表能量误差",
+          "status": "PASS"
+        },
+        {
+          "detail": "独立循环复算；基线/改进能量误差差 0.000e+00/0.000e+00 个百分点，RMSE 差 0.000e+00",
+          "evidence": [],
+          "name": "独立复核：两种离散控制",
+          "status": "PASS"
+        },
+        {
+          "detail": "|1-Kp·h|=0.800<1；仅限推导中声明的完美预测条件",
+          "evidence": [],
+          "name": "独立复核：理想条件离散稳定因子",
+          "status": "PASS"
+        },
+        {
+          "detail": "全部关键数值仍为 CONDITIONAL，不将数字仿真写成物理台架实测或竞赛等级证明",
+          "evidence": [],
+          "name": "结论强度边界",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T17:31:11+08:00"
+    },
+    "solve": {
+      "artifacts": [
+        {
+          "bytes": 3624,
+          "path": "result.json",
+          "sha256": "363c6be3fc41bfde2737a14a41a59cf05440ebb40aaae5a73c455131553ced68"
+        },
+        {
+          "bytes": 27899,
+          "path": "solver_source.py",
+          "sha256": "f2055c042e673a5893916d0111078785217c3775cd8c813e039f0c09a51f9897"
+        },
+        {
+          "bytes": 65024,
+          "path": "source_data.xls",
+          "sha256": "d012ec8a7130e8a265240941d27fb660fb84454e6ecc3ec436bab3d969d3cb05"
+        },
+        {
+          "bytes": 368,
+          "path": "sources.json",
+          "sha256": "781dd9b34cb494cbceb5d38cdd06a3ea6206509dfdd0128075bfa614e6001c46"
+        },
+        {
+          "bytes": 450,
+          "path": "q1q2_flywheels.csv",
+          "sha256": "c56d629d614d5079d86461b633004de18e39a9296c2497bc59044326ea6ed86e"
+        },
+        {
+          "bytes": 289,
+          "path": "q3_current.csv",
+          "sha256": "ad5ea21098f7cded40a306a3f19c8fbfc67721b1110334271aa2288e85545b77"
+        },
+        {
+          "bytes": 230,
+          "path": "q4_evaluation.csv",
+          "sha256": "64a17849edc57e2ae3fce16a2bf527e32220448420d4f1fe6f51ee629579bdf5"
+        },
+        {
+          "bytes": 26181,
+          "path": "q4_measured_with_target.csv",
+          "sha256": "6e4e8a406f96131568d3adc81f235ccb491cfb11e095b19ce333c7afce08c305"
+        },
+        {
+          "bytes": 49212,
+          "path": "q5_baseline_control.csv",
+          "sha256": "d95baa9cbe3321c1e33bd3dd2d123552c6c6a3831e59d3fa384839b7ac77ecc8"
+        },
+        {
+          "bytes": 368,
+          "path": "q5_baseline_metrics.json",
+          "sha256": "9a1c852e731968d8d02922eb06b9df02cb9f49f970e0c82eadbcdc6acac0384a"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "solve() 正常返回并生成 result.json",
+          "evidence": [],
+          "name": "程序实际完成",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T17:31:10+08:00",
+      "postprocessed_by": "improvement"
+    },
+    "validation": {
+      "artifacts": [
+        {
+          "bytes": 1640,
+          "path": "validation.json",
+          "sha256": "8fa66cd6d021d6d803eb942ece4682cb9983c303483cfd030c373b786303e11a"
+        },
+        {
+          "bytes": 3293,
+          "path": "control_sensitivity.csv",
+          "sha256": "a71d2071d6ea25cfa9ee7972d5b69eb060cf87d39489e20405700bba866221bf"
+        },
+        {
+          "bytes": 32040,
+          "path": "control_robustness_raw.csv",
+          "sha256": "ba1e7bc105ee0a1f53e224d463766eb91054fdb3bccbcf5172368ea7edb5f842"
+        },
+        {
+          "bytes": 688,
+          "path": "control_robustness_summary.csv",
+          "sha256": "701f09fbd6d4a4a3a0ea5be87e123f3f468d82c52e40768dec38bd4bf6ad1295"
+        },
+        {
+          "bytes": 191270,
+          "path": "control_comparison.png",
+          "sha256": "e8757225e2942e49094cbbdf61798dc90c25d11a13da6113cab5e0e292cb9f1f"
+        }
+      ],
+      "checks": [
+        {
+          "detail": "实验必须有文字解释",
+          "evidence": [],
+          "name": "验证解释",
+          "status": "PASS"
+        }
+      ],
+      "finished_at": "2026-12-01T17:31:10+08:00"
+    }
+  },
+  "created_at": "2026-12-01T17:27:11+08:00",
+  "current_stage": "paper",
+  "failures": [
+    {
+      "message": "name 'read_json' is not defined",
+      "stage": "improvement",
+      "time": "2026-12-01T17:27:25+08:00",
+      "type": "NameError"
+    }
+  ],
+  "run_id": "cumcm2009a-blind",
+  "solver": "2009A",
+  "title": "problem_extracted",
+  "updated_at": "2026-12-01T17:33:18+08:00"
+}

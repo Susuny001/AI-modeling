@@ -1,0 +1,11 @@
+{
+  "error_type": "AttributeError",
+  "evidence_path": "EXPERIMENTS/cumcm2020a-blind/run_state.json",
+  "message": "'str' object has no attribute '__dict__'",
+  "problem_id": "PROBLEM_003",
+  "root_cause": "待复盘确认；不得仅凭错误文本自动宣称根因。",
+  "run_id": "cumcm2020a-blind",
+  "stage": "review",
+  "status": "RAW_FAILURE",
+  "time": "2026-12-01T18:11:32+08:00"
+}

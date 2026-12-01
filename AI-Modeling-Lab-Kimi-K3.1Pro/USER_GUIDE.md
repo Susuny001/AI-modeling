@@ -1,0 +1,229 @@
+# AI数学建模实验室中文使用手册
+
+## 1. 这套实验室能做什么
+
+它把一道建模题拆成十个阶段：读题、分析、检索本地方法、提出候选、数学推导、实际求解、验证、改进、独立审查、生成论文初稿。每个阶段都保存文件和指纹；中断后可以恢复，失败后不会假装成功。
+
+当前可直接运行：
+
+- 离线回归演示 `demo`：只用于检查流程，不会把你的任意题目真的解出来。
+- 已注册专项求解器 `2009A`、`2020A`、`2021B`：使用各自官方题目和附件计算。
+- 通用大模型 `generic`：代码入口存在，但未配置、未做真实端到端验收，暂不作为主流程。
+
+三题论文都是可追溯初稿，不是经评委确认的获奖论文，也尚未完成投稿级PDF排版。
+
+## 2. 第一次打开
+
+在PowerShell 7中进入项目根目录：
+
+```powershell
+cd "C:\Users\29380\Doubao\chats\2026-12-01\new-chat-2\AI-Modeling-Lab-Kimi-K3.1Pro"
+$env:PYTHONPATH = "$pwd\CORE"
+.\.venv\Scripts\python.exe -m modeling_lab.cli doctor
+```
+
+本机依赖已经安装，不用重复安装。看到“完整性错误：0”即可。每个新PowerShell窗口都要重新设置`PYTHONPATH`。
+
+Windows解压目录不要太深，否则可能超过旧式路径长度限制；可先解压到`D:\AI-Modeling-Lab`或本机其他较短目录。仓库通过`.gitattributes`固定文本使用LF换行，避免换行转换改变知识卡和封存文件哈希。
+
+换电脑时，建议使用Python 3.11或更新版本，在项目根目录重新创建环境：
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+$env:PYTHONPATH = "$pwd\CORE"
+.\.venv\Scripts\python.exe -m modeling_lab.cli doctor
+```
+
+若新电脑的Python命令不是`py -3.13`，换成该电脑实际的Python 3.11+命令。官方2009A旧XLS需要`xlrd`，已列入项目依赖。
+
+## 3. 最常用的命令
+
+以下命令都假定已经执行上一节的`cd`和`PYTHONPATH`设置。
+
+查看所有实验：
+
+```powershell
+.\.venv\Scripts\python.exe -m modeling_lab.cli status
+```
+
+查看一道实验：
+
+```powershell
+.\.venv\Scripts\python.exe -m modeling_lab.cli status cumcm2021b-blind
+```
+
+继续中断的实验：
+
+```powershell
+.\.venv\Scripts\python.exe -m modeling_lab.cli resume 实验编号
+```
+
+检索方法卡：
+
+```powershell
+.\.venv\Scripts\python.exe -m modeling_lab.cli methods "传热 优化"
+.\.venv\Scripts\python.exe -m modeling_lab.cli methods "回归 交叉验证"
+```
+
+运行全部测试：
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests -q
+```
+
+本次交付基线是23项通过；只有旧XLS读取组件的未来弃用警告。
+
+## 4. 新建和运行实验
+
+先把题面保存为UTF-8编码的Markdown，例如`my_problem.md`。
+
+### 只检查流水线
+
+```powershell
+.\.venv\Scripts\python.exe -m modeling_lab.cli new my-demo ".\my_problem.md" --solver demo
+.\.venv\Scripts\python.exe -m modeling_lab.cli run my-demo
+```
+
+这里仍使用内置的确定性回归数据，不是根据`my_problem.md`自动建模。
+
+### 重跑已注册国赛题
+
+```powershell
+.\.venv\Scripts\python.exe -m modeling_lab.cli new my-2020a ".\BENCHMARKS\CUMCM2020A\problem_official.md" --solver 2020A
+.\.venv\Scripts\python.exe -m modeling_lab.cli run my-2020a
+```
+
+专项求解会实际计算，可能耗时较长。新实验编号不要与已有编号重复。`auto`目前会走离线演示，不代表“自动求解所有题”。
+
+## 5. 中断、重算与恢复
+
+正常中断后直接执行：
+
+```powershell
+.\.venv\Scripts\python.exe -m modeling_lab.cli resume 实验编号
+```
+
+系统会跳过指纹未变的已完成阶段。若已完成文件被改动，该阶段及后续结论会失效并重算。
+
+需要从指定阶段主动重算时：
+
+```powershell
+.\.venv\Scripts\python.exe -m modeling_lab.cli reopen 实验编号 validation
+.\.venv\Scripts\python.exe -m modeling_lab.cli resume 实验编号
+```
+
+十个阶段名依次为：`intake`、`analysis`、`research`、`candidates`、`derivation`、`solve`、`validation`、`improvement`、`review`、`paper`。
+
+`status`显示“下一阶段 paper；已完成10/10”表示最后阶段叫paper，不是还差一步。
+
+## 6. 盲测和公开优秀论文研究
+
+正确顺序是：独立求解和初稿 → 十阶段与审查完成 → 封存 → 才能查公开答案或优秀论文。
+
+新建盲测时加`--blind`：
+
+```powershell
+.\.venv\Scripts\python.exe -m modeling_lab.cli new my-blind ".\my_problem.md" --solver 2021B --blind
+.\.venv\Scripts\python.exe -m modeling_lab.cli run my-blind
+.\.venv\Scripts\python.exe -m modeling_lab.cli unlock-comparison my-blind
+```
+
+封存后，`result.json`、`paper.md`、`review.json`、`derivation.md`及存在的独立复核文件不能再修改。指纹变化会阻断恢复。事后改进必须另建实验或研究文件。
+
+公开论文研究必须记录：真实URL、来源类型、获奖年份、奖项证据、正文读取范围和未解决缺口。官方展示编号不是获奖证书编号；无法核实国一或国二时，状态应为`COMPLETED_WITH_GAPS`，不能补猜。
+
+三题七维对照位于：
+
+- `RESEARCH/AWARD_PAPERS/CUMCM2009A/COMPARISON_REPORT.md`
+- `RESEARCH/AWARD_PAPERS/CUMCM2020A/COMPARISON_REPORT.md`
+- `RESEARCH/AWARD_PAPERS/CUMCM2021B/COMPARISON_REPORT.md`
+
+## 7. 持续学习引擎怎么用
+
+查看状态：
+
+```powershell
+.\.venv\Scripts\python.exe -m modeling_lab.cli learn-status
+```
+
+知识分四层：原始记录、失败档案、待验证提案、已验证知识。一次成功或一次失败都不能直接变成通用规则。
+
+登记提案：
+
+```powershell
+.\.venv\Scripts\python.exe -m modeling_lab.cli learn-proposal ".\提案.json"
+```
+
+提案需写清问题、证据、适用范围、不适用条件和验证计划。系统会分配`EVOLVE_xxx`编号。
+
+实际运行测试后，用真实报告验证：
+
+```powershell
+.\.venv\Scripts\python.exe -m modeling_lab.cli learn-validate EVOLVE_003 ".\验证报告.json"
+```
+
+验证通过后，提交包含适用条件、公式、数据要求、验证、错误和案例的完整知识卡：
+
+```powershell
+.\.venv\Scripts\python.exe -m modeling_lab.cli learn-promote EVOLVE_003 ".\知识卡.md"
+```
+
+需要停用时回滚，不删除历史：
+
+```powershell
+.\.venv\Scripts\python.exe -m modeling_lab.cli learn-rollback EVOLVE_003 "写明回滚原因"
+```
+
+2020C是`HOLDOUT_001`，不得用于调参、改规则或知识晋升验证。当前只锁定，尚未做最终迁移验收。
+
+## 8. 文件夹里有什么
+
+| 位置 | 用途 |
+|---|---|
+| `CORE/modeling_lab/` | 流水线、求解器、审查、论文、学习和命令入口 |
+| `AGENTS.md` | 九类角色的输入、输出和否决规则 |
+| `KNOWLEDGE/METHOD_CARDS/` | 21张基础方法卡 |
+| `KNOWLEDGE/VALIDATED_UPDATES/` | 3张已验证升级卡及历史 |
+| `BENCHMARKS/` | 官方题面、附件与来源记录 |
+| `EXPERIMENTS/` | 每题实际结果、论文、验证、审查、状态和封存 |
+| `RESEARCH/AWARD_PAPERS/` | 公开论文证据、阅读笔记和七维对照 |
+| `RESEARCH/EXISTING_TOOLS/OPEN_SOURCE_ADOPTION.md` | 开源工具来源、许可证和采用矩阵 |
+| `CONTINUOUS_LEARNING_ENGINE/` | 训练索引、失败档案、复盘、提案、验证、回滚和保留题 |
+| `tests/` | 单元、阶段、故障注入和真实锚点测试 |
+| `CAPABILITY_REPORT.md` | 已证明能力、数值结果与未证明边界 |
+
+第三方仓库源码只作本地调研，默认不进入主项目Git；本实验室核心不依赖它们运行。
+
+## 9. 结果应该怎么看
+
+- `PASS`：已编码检查通过，不等于数学语义永远正确。
+- `FAIL`：阻断，不应生成肯定结论。
+- `WARN`：有警告，需要人工判断。
+- `INCONCLUSIVE`：证据不足。
+- `CONDITIONAL`：结论只在对应题设、模型、数据和方法范围内成立。
+
+先看`result.json`中的数值和证据路径，再看验证、独立复核、审查，最后看论文。不要只看摘要。启发式算法的最佳已搜索解不等于全局最优；模型推荐不等于实测最优；锚点偏差不等于置信区间。
+
+## 10. 常见问题
+
+**提示缺少大模型配置**：离线演示和三个专项求解器不需要大模型。`generic`才需要`MODELING_LAB_API_BASE`和`MODELING_LAB_MODEL`，需要认证时再设`MODELING_LAB_API_KEY`。该路径尚未验收，不要为运行现有三题专门购买API。
+
+**提示实验已存在**：换一个新编号，或用`resume`继续旧实验。不要手动删除历史失败。
+
+**提示盲测封存文件已改变**：不要试图绕过。恢复原文件，或另建事后改进实验。
+
+**中文字体或图中文字异常**：数值CSV和JSON仍是主证据；检查本机中文字体。当前没有自动证明所有Windows字体环境都一致。
+
+**旧XLS读取警告**：本次只是未来弃用提醒，不影响23项测试通过；升级依赖后应重跑2009A回归。
+
+**想判断是否达到国奖水平**：当前不能。需要外部专家或正式竞赛评审，系统自审不能替代。
+
+## 11. 推荐阅读顺序
+
+1. `CAPABILITY_REPORT.md`：先看能做什么和不能做什么。
+2. `PROJECT_STATE.md`、`NEXT_ACTIONS.md`：了解当前状态和后续工作。
+3. 三题`EXPERIMENTS/.../paper.md`：读独立初稿。
+4. 三题`COMPARISON_REPORT.md`：读公开论文七维对照和缺口。
+5. `RESEARCH/EXISTING_TOOLS/OPEN_SOURCE_ADOPTION.md`：看第三方工具为何暂未整库接入。
+6. `CONTINUOUS_LEARNING_ENGINE/LEARNING_STATE.md`：看经验如何验证、启用和回滚。

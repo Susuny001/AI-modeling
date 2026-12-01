@@ -1,0 +1,21 @@
+{
+  "grid_step_cm_min": 0.25,
+  "maximum_speed_cm_min": 82.75,
+  "method": "0.25 cm/min网格最后一个可行点",
+  "metrics": {
+    "above_217_time_s": 67.76498236224666,
+    "area_217_to_peak_C_s": 556.805635395242,
+    "crossings_217_s": [
+      208.38797981974255,
+      276.1529621819892
+    ],
+    "max_rising_slope_C_s": 2.9118110909086568,
+    "min_falling_slope_C_s": -1.9890228457666694,
+    "peak_temperature_C": 240.0656456807805,
+    "peak_time_s": 250.0,
+    "process_feasible": true,
+    "rising_150_190_time_s": 74.51565304386303,
+    "symmetry_RMSE_C": 6.965812454255903,
+    "symmetry_area_C_s": 162.29419592194805
+  }
+}

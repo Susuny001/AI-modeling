@@ -1,0 +1,21 @@
+{
+  "calibration_conditions": {
+    "settings": [
+      175.0,
+      175.0,
+      175.0,
+      175.0,
+      175.0,
+      195.0,
+      235.0,
+      255.0,
+      255.0,
+      25.0,
+      25.0
+    ],
+    "speed_cm_min": 70
+  },
+  "official_page": "https://www.mcm.edu.cn/html_cn/node/10405905647c52abfd6377c0311632b5.html",
+  "raw_attachment": "source_attachment.xlsx",
+  "sha256": "fc42c478d1b37796de5157125d9ea9e33c75d29ba7d7af9885b340fd41ab1e7c"
+}

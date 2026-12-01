@@ -1,0 +1,411 @@
+{
+  "A10|c4_selectivity_pct": {
+    "coefficients_descending": [
+      6.985501066098084,
+      8.539552238805976,
+      4.027324093816635
+    ],
+    "degree": 2,
+    "loo_RMSE": 2.151874473905354,
+    "train_RMSE": 0.47397882600948577
+  },
+  "A10|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      17.960960445889857,
+      27.012165153078605,
+      10.172026582281832
+    ],
+    "degree": 2,
+    "loo_RMSE": 3.893937020679772,
+    "train_RMSE": 0.828377502795201
+  },
+  "A11|c4_selectivity_pct": {
+    "coefficients_descending": [
+      1.831300639658849,
+      6.073731343283587,
+      4.410394456289982
+    ],
+    "degree": 2,
+    "loo_RMSE": 0.2559926254037049,
+    "train_RMSE": 0.06662532477908818
+  },
+  "A11|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      22.722072068236304,
+      31.646151722518507,
+      10.333825498122499
+    ],
+    "degree": 2,
+    "loo_RMSE": 6.721619114633174,
+    "train_RMSE": 1.399002068855812
+  },
+  "A12|c4_selectivity_pct": {
+    "coefficients_descending": [
+      9.019445628997879,
+      24.842835820895544,
+      21.786471215351824
+    ],
+    "degree": 2,
+    "loo_RMSE": 1.4250767125157204,
+    "train_RMSE": 0.3057244533311099
+  },
+  "A12|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      19.03102574422807,
+      37.78070520956214,
+      20.628347051874634
+    ],
+    "degree": 2,
+    "loo_RMSE": 2.3208021752217305,
+    "train_RMSE": 0.48418729789109943
+  },
+  "A13|c4_selectivity_pct": {
+    "coefficients_descending": [
+      16.277241379310347,
+      21.081034482758618
+    ],
+    "degree": 1,
+    "loo_RMSE": 2.6015233169921115,
+    "train_RMSE": 1.3516707413802553
+  },
+  "A13|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      22.455615463534528,
+      36.189569138894136,
+      15.884420593739927
+    ],
+    "degree": 2,
+    "loo_RMSE": 4.105042591711365,
+    "train_RMSE": 0.8615963040203282
+  },
+  "A14|c4_selectivity_pct": {
+    "coefficients_descending": [
+      9.690831556503204,
+      18.440746268656735,
+      10.692793176972291
+    ],
+    "degree": 2,
+    "loo_RMSE": 0.42234746588554894,
+    "train_RMSE": 0.17900905862654728
+  },
+  "A14|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      21.7778490484929,
+      44.10457935152396,
+      25.578583130484414
+    ],
+    "degree": 2,
+    "loo_RMSE": 4.754593599503958,
+    "train_RMSE": 0.9997313857679386
+  },
+  "A1|c4_selectivity_pct": {
+    "coefficients_descending": [
+      15.43600000000003,
+      50.78400000000001
+    ],
+    "degree": 1,
+    "loo_RMSE": 5.214862651546034,
+    "train_RMSE": 2.839877110017264
+  },
+  "A1|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      25.446296884714087,
+      58.76523014611275,
+      35.71428534053619
+    ],
+    "degree": 2,
+    "loo_RMSE": 5.292057234514978,
+    "train_RMSE": 1.7363407606609158
+  },
+  "A2|c4_selectivity_pct": {
+    "coefficients_descending": [
+      31.13142857142869,
+      53.29142857142865,
+      39.90542857142858
+    ],
+    "degree": 2,
+    "loo_RMSE": 3.917813878790441,
+    "train_RMSE": 1.2032175910568177
+  },
+  "A2|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      66.29580733870247,
+      70.14441115464524
+    ],
+    "degree": 1,
+    "loo_RMSE": 3.97009707423388,
+    "train_RMSE": 2.3549653751479354
+  },
+  "A3|c4_selectivity_pct": {
+    "coefficients_descending": [
+      26.119760479041922,
+      32.22425149700599
+    ],
+    "degree": 1,
+    "loo_RMSE": 9.439358290571981,
+    "train_RMSE": 5.268835209546321
+  },
+  "A3|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      41.956488521507275,
+      50.96462064140069
+    ],
+    "degree": 1,
+    "loo_RMSE": 8.692884570392035,
+    "train_RMSE": 5.2710812607414175
+  },
+  "A4|c4_selectivity_pct": {
+    "coefficients_descending": [
+      22.662285714285705,
+      26.907428571428557
+    ],
+    "degree": 1,
+    "loo_RMSE": 5.932238650408301,
+    "train_RMSE": 3.3546851743565473
+  },
+  "A4|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      58.17118466789498,
+      59.028246234740145
+    ],
+    "degree": 1,
+    "loo_RMSE": 3.2634623744932254,
+    "train_RMSE": 2.0267672342967593
+  },
+  "A5|c4_selectivity_pct": {
+    "coefficients_descending": [
+      11.219047619047645,
+      28.580380952380978,
+      20.481714285714283
+    ],
+    "degree": 2,
+    "loo_RMSE": 5.1428471235629445,
+    "train_RMSE": 1.1356343587728384
+  },
+  "A5|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      31.957917664403936,
+      56.76517878487765,
+      39.136641688894
+    ],
+    "degree": 2,
+    "loo_RMSE": 4.3322550422343795,
+    "train_RMSE": 1.6629296911190392
+  },
+  "A6|c4_selectivity_pct": {
+    "coefficients_descending": [
+      20.27310344827586,
+      20.207586206896544
+    ],
+    "degree": 1,
+    "loo_RMSE": 12.498849477576199,
+    "train_RMSE": 5.731194134462428
+  },
+  "A6|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      50.15334253283854,
+      55.70411930974032
+    ],
+    "degree": 1,
+    "loo_RMSE": 9.079651010368332,
+    "train_RMSE": 4.954101219601947
+  },
+  "A7|c4_selectivity_pct": {
+    "coefficients_descending": [
+      11.538763326226029,
+      24.259402985074647,
+      18.3390511727079
+    ],
+    "degree": 2,
+    "loo_RMSE": 0.9057933625065443,
+    "train_RMSE": 0.19429661012969074
+  },
+  "A7|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      -2.746761647044267,
+      36.427650093169724,
+      58.546322080273505
+    ],
+    "degree": 2,
+    "loo_RMSE": 0.8548249721831627,
+    "train_RMSE": 0.3478542781952519
+  },
+  "A8|c4_selectivity_pct": {
+    "coefficients_descending": [
+      7.4708742004264534,
+      27.83283582089555,
+      25.71575692963755
+    ],
+    "degree": 2,
+    "loo_RMSE": 0.9321472636709474,
+    "train_RMSE": 0.2865215248838168
+  },
+  "A8|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      17.50917606282093,
+      42.41611891066822,
+      30.83178798794084
+    ],
+    "degree": 2,
+    "loo_RMSE": 2.624537721598265,
+    "train_RMSE": 0.5803201467329921
+  },
+  "A9|c4_selectivity_pct": {
+    "coefficients_descending": [
+      25.380000000000003,
+      29.734999999999992
+    ],
+    "degree": 1,
+    "loo_RMSE": 1.600902712733692,
+    "train_RMSE": 0.9875930335922785
+  },
+  "A9|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      24.42226693357955,
+      36.70046358534182,
+      15.56594545030326
+    ],
+    "degree": 2,
+    "loo_RMSE": 6.907746756511221,
+    "train_RMSE": 1.4373444457797944
+  },
+  "B1|c4_selectivity_pct": {
+    "coefficients_descending": [
+      9.285373134328367,
+      28.453283582089576,
+      24.90843283582091
+    ],
+    "degree": 2,
+    "loo_RMSE": 3.3409162164222916,
+    "train_RMSE": 0.6957797086614947
+  },
+  "B1|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      18.84114399829306,
+      37.04284678076305,
+      20.083930177079267
+    ],
+    "degree": 2,
+    "loo_RMSE": 2.512803394562563,
+    "train_RMSE": 0.5243584153605425
+  },
+  "B2|c4_selectivity_pct": {
+    "coefficients_descending": [
+      9.925799573560777,
+      29.204179104477657,
+      21.953070362473376
+    ],
+    "degree": 2,
+    "loo_RMSE": 3.0347394586172007,
+    "train_RMSE": 0.6352178747491694
+  },
+  "B2|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      25.124949880105415,
+      39.39814815819635,
+      18.367613863120337
+    ],
+    "degree": 2,
+    "loo_RMSE": 7.068634457063415,
+    "train_RMSE": 1.474785927901474
+  },
+  "B3|c4_selectivity_pct": {
+    "coefficients_descending": [
+      4.777142857142873,
+      14.406285714285737,
+      12.871857142857143
+    ],
+    "degree": 2,
+    "loo_RMSE": 1.632616722220889,
+    "train_RMSE": 0.9394550091865574
+  },
+  "B3|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      13.877319555773347,
+      20.069838847096886,
+      7.200822823064555
+    ],
+    "degree": 2,
+    "loo_RMSE": 3.05449940351707,
+    "train_RMSE": 0.6714837583773531
+  },
+  "B4|c4_selectivity_pct": {
+    "coefficients_descending": [
+      10.015238095238113,
+      15.240190476190497,
+      11.728000000000002
+    ],
+    "degree": 2,
+    "loo_RMSE": 3.0610553661754905,
+    "train_RMSE": 0.9143692422162456
+  },
+  "B4|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      20.566123184303528,
+      31.058887605731456,
+      12.045837207932658
+    ],
+    "degree": 2,
+    "loo_RMSE": 5.870915631042458,
+    "train_RMSE": 1.2972202094355865
+  },
+  "B5|c4_selectivity_pct": {
+    "coefficients_descending": [
+      6.497142857142872,
+      17.866285714285727,
+      15.344357142857142
+    ],
+    "degree": 2,
+    "loo_RMSE": 0.859646657711273,
+    "train_RMSE": 0.31085347183581635
+  },
+  "B5|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      25.019496647559347,
+      39.669409873530405,
+      18.09479249308328
+    ],
+    "degree": 2,
+    "loo_RMSE": 6.210887862396867,
+    "train_RMSE": 1.3577659608122776
+  },
+  "B6|c4_selectivity_pct": {
+    "coefficients_descending": [
+      19.029142857142855,
+      20.844714285714275
+    ],
+    "degree": 1,
+    "loo_RMSE": 2.7777975596994695,
+    "train_RMSE": 1.798356260059513
+  },
+  "B6|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      28.12963425831829,
+      52.436251662832156,
+      29.021642656562538
+    ],
+    "degree": 2,
+    "loo_RMSE": 7.947904812846421,
+    "train_RMSE": 1.9874865648454665
+  },
+  "B7|c4_selectivity_pct": {
+    "coefficients_descending": [
+      4.5180952380952615,
+      25.624190476190506,
+      24.47957142857143
+    ],
+    "degree": 2,
+    "loo_RMSE": 2.262341065916078,
+    "train_RMSE": 0.6190900901181816
+  },
+  "B7|ethanol_conversion_pct": {
+    "coefficients_descending": [
+      32.78095238095244,
+      58.36190476190483,
+      31.410714285714285
+    ],
+    "degree": 2,
+    "loo_RMSE": 5.171149870498866,
+    "train_RMSE": 1.289187328612087
+  }
+}
