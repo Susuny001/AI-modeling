@@ -88,8 +88,22 @@ class FurnaceModel:
         return np.interp(times, frame.time_s, frame.temperature_C)
 
 
-def fit_furnace(data_csv: str | Path) -> tuple[FurnaceModel, dict]:
-    data = pd.read_csv(data_csv)
+def read_calibration_data(source: str | Path) -> pd.DataFrame:
+    path = Path(source)
+    if path.suffix.lower() == ".xlsx":
+        data = pd.read_excel(path, engine="openpyxl")
+    else:
+        data = pd.read_csv(path)
+    if data.shape[1] != 2 or len(data) < 2:
+        raise ValueError("炉温标定需要时间和温度两列，且至少包含两条观测")
+    values = data.to_numpy(dtype=float)
+    if not np.isfinite(values).all() or np.any(np.diff(values[:, 0]) <= 0):
+        raise ValueError("炉温标定观测必须是有限数值，时间必须严格递增")
+    return pd.DataFrame(values, columns=["time_s", "observed_C"])
+
+
+def fit_furnace(data_csv: str | Path | pd.DataFrame) -> tuple[FurnaceModel, dict]:
+    data = data_csv if isinstance(data_csv, pd.DataFrame) else read_calibration_data(data_csv)
     observed_t = data.iloc[:, 0].to_numpy(float)
     observed_temp = data.iloc[:, 1].to_numpy(float)
 

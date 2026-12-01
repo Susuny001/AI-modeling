@@ -13,7 +13,7 @@ from scipy.optimize import brentq
 
 from .furnace import (
     BASE_SETTINGS, ZONE_ENDS, ZONE_STARTS, FurnaceModel, curve_metrics,
-    fit_furnace, optimize_curve, settings_from_vector,
+    fit_furnace, optimize_curve, read_calibration_data, settings_from_vector,
 )
 from .contracts import Check
 from .utils import read_json, sha256_file, write_json
@@ -24,9 +24,6 @@ class CUMCM2020ASolver:
 
     def _root(self) -> Path:
         return Path(__file__).resolve().parents[2]
-
-    def _data_csv(self) -> Path:
-        return self._root() / "BENCHMARKS" / "CUMCM2020A" / "data_values" / "sheet_01.csv"
 
     def analyze(self, run_dir: Path, problem: str) -> dict[str, Any]:
         return {
@@ -180,13 +177,13 @@ T_{n+1}-T_e=(T_n-T_e)e^{-k_gh}
 
     def solve(self, run_dir: Path, problem: str) -> dict[str, Any]:
         raw = self._root() / "BENCHMARKS" / "CUMCM2020A" / "A" / "附件.xlsx"
-        shutil.copyfile(raw, run_dir / "source_attachment.xlsx")
-        write_json(run_dir / "sources.json", {"official_page": "https://www.mcm.edu.cn/html_cn/node/10405905647c52abfd6377c0311632b5.html", "raw_attachment": "source_attachment.xlsx", "sha256": sha256_file(raw), "calibration_conditions": {"speed_cm_min": 70, "settings": BASE_SETTINGS.tolist()}})
-        model, calibration = fit_furnace(self._data_csv())
+        snapshot = run_dir / "source_attachment.xlsx"
+        shutil.copyfile(raw, snapshot)
+        write_json(run_dir / "sources.json", {"official_page": "https://www.mcm.edu.cn/html_cn/node/10405905647c52abfd6377c0311632b5.html", "raw_attachment": snapshot.name, "sha256": sha256_file(snapshot), "calibration_conditions": {"speed_cm_min": 70, "settings": BASE_SETTINGS.tolist()}})
+        observed = read_calibration_data(snapshot)
+        model, calibration = fit_furnace(observed)
         write_json(run_dir / "calibration_metrics.json", calibration)
         write_json(run_dir / "parameters.json", {"rates_s^-1": model.rates.tolist(), "segments": ["炉前", "温区1~5", "温区6~7", "温区8~9", "温区10", "温区11及炉后"], "dt_s": model.dt})
-        observed = pd.read_csv(self._data_csv())
-        observed.columns = ["time_s", "observed_C"]
         observed["predicted_C"] = model.predict_at(observed.time_s.to_numpy(), 70.0, BASE_SETTINGS)
         observed["residual_C"] = observed.predicted_C - observed.observed_C
         observed.to_csv(run_dir / "calibration_curve.csv", index=False)
