@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from modeling_lab.contracts import RunState, Check
-from modeling_lab.utils import read_json, write_json
+from modeling_lab.utils import read_json, sha256_file, write_json
 from modeling_lab.engine import ModelingEngine
 
 
@@ -27,6 +27,30 @@ class MutatingSolver:
         data["improved_value"] = 2
         write_json(path, data)
         return {"summary": "受控改进改写结果"}
+
+
+class AlternateSolver(MutatingSolver):
+    def analyze(self, run_dir, problem):
+        return {"title": "另一求解器重新分析", "questions": ["验证切换后重新分析"]}
+
+
+def test_switching_solver_recomputes_analysis_and_refreshes_archive(tmp_path):
+    problem = tmp_path / "problem.md"
+    problem.write_text("切换求解器的测试题。", encoding="utf-8")
+    engine = ModelingEngine(tmp_path)
+    run = engine.new_run("change-solver", problem, "controlled")
+    state_path = run / "run_state.json"
+    engine.resume(run.name, MutatingSolver())
+    intake = read_json(state_path)["completed"]["intake"]
+
+    engine.resume(run.name, AlternateSolver(), solver_name="alternate")
+
+    state = read_json(state_path)
+    assert state["completed"]["intake"] == intake
+    assert state["solver"] == "alternate"
+    assert read_json(run / "analysis.json")["title"] == "另一求解器重新分析"
+    manifest = read_json(tmp_path / "CONTINUOUS_LEARNING_ENGINE/TRAINING_PROBLEMS/PROBLEM_001/manifest.json")
+    assert manifest["run_state_sha256"] == sha256_file(state_path)
 
 
 def test_improvement_result_hash_does_not_trigger_recompute(tmp_path):

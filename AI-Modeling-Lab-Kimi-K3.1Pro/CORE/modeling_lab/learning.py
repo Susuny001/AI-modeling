@@ -118,11 +118,18 @@ class LearningStore:
 
     def finalize_problem(self, run_dir: str | Path) -> str:
         run = Path(run_dir).resolve()
-        run_state = read_json(run / "run_state.json")
+        state_path = run / "run_state.json"
+        run_state = read_json(state_path)
+        state_sha256 = sha256_file(state_path)
         if len(run_state.get("completed", {})) != 10:
             raise ValueError("十阶段尚未完成，不能生成完成复盘")
         pid, item, state = self._find_problem(run_state["run_id"])
-        if item["status"] == "COMPLETED" and (self.base / "POSTMORTEMS" / f"{pid}.md").exists() and (self.base / "CASE_ARCHIVE" / f"{pid}.md").exists():
+        if (
+            item["status"] == "COMPLETED"
+            and item.get("run_state_sha256") == state_sha256
+            and (self.base / "POSTMORTEMS" / f"{pid}.md").exists()
+            and (self.base / "CASE_ARCHIVE" / f"{pid}.md").exists()
+        ):
             return pid
         usage = self._resource_usage(run_state)
         solver_key = "".join(ch for ch in str(run_state.get("solver", "")).lower() if ch.isalnum())
@@ -133,6 +140,7 @@ class LearningStore:
                 "rule": "初稿和独立审查完成后检索国一、国二及高质量公开论文；无法核实必须明示。",
             }
         item["status"] = "COMPLETED"
+        item["run_state_sha256"] = state_sha256
         item["updated_at"] = now_iso()
         item["resource_usage"] = usage
         manifest_path = self.base / "TRAINING_PROBLEMS" / pid / "manifest.json"

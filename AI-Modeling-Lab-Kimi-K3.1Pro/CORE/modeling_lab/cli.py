@@ -80,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
             solver = get_solver(solver_name)
         except (ValueError, RuntimeError) as error:
             parser.error(str(error))
-        engine.resume(args.run_id, solver)
+        engine.resume(args.run_id, solver, solver_name=solver_name)
         print(f"完成：{root / 'EXPERIMENTS' / args.run_id / 'paper.md'}")
     elif args.command == "status":
         base = root / "EXPERIMENTS"

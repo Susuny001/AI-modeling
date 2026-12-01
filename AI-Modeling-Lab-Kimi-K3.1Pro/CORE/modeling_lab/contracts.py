@@ -62,6 +62,7 @@ class RunState:
     failures: list[dict[str, Any]] = field(default_factory=list)
     blind: bool = False
     comparison_unlocked: bool = False
+    solver_class: str | None = None
 
     @classmethod
     def create(cls, run_id: str, title: str, solver: str = "auto", blind: bool = False) -> "RunState":
@@ -75,6 +76,11 @@ class RunState:
     def save(self, path: str | Path) -> None:
         self.updated_at = now_iso()
         write_json(path, asdict(self))
+
+    def invalidate_from(self, stage: str) -> None:
+        for name in STAGES[STAGES.index(stage):]:
+            self.completed.pop(name, None)
+        self.current_stage = next(name for name in STAGES if name not in self.completed)
 
     def complete(self, stage: str, artifacts: list[dict[str, Any]], checks: list[Check]) -> None:
         if stage not in STAGES:

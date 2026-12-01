@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import inspect
-import shutil
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -40,7 +39,7 @@ class ModelingEngine:
         LearningStore(self.root).register_problem(run)
         return run
 
-    def resume(self, run_id: str, solver: Solver) -> Path:
+    def resume(self, run_id: str, solver: Solver, *, solver_name: str | None = None) -> Path:
         run = self.root / "EXPERIMENTS" / run_id
         if not run.is_dir():
             raise FileNotFoundError(run)
@@ -51,20 +50,12 @@ class ModelingEngine:
             return run
         LearningStore(self.root).register_problem(run)
         problem = (run / "problem.md").read_text(encoding="utf-8")
-        source = inspect.getsourcefile(type(solver))
-        if source:
-            target = run / "solver_source.py"
-            if not target.exists() or Path(source).read_bytes() != target.read_bytes():
-                shutil.copyfile(source, target)
+        self._prepare_solver(run, state, solver, solver_name or state.solver)
         for stage in STAGES:
             if stage in state.completed and self._artifacts_valid(run, state.completed[stage]["artifacts"]):
                 continue
-            if stage in state.completed:
-                del state.completed[stage]
             # 任一阶段重算后，后续结论都可能失效，不能保留旧审查或旧论文。
-            stage_index = STAGES.index(stage)
-            for downstream in STAGES[stage_index + 1:]:
-                state.completed.pop(downstream, None)
+            state.invalidate_from(stage)
             try:
                 if stage == "intake":
                     data = {"title": state.title, "problem_chars": len(problem), "files": ["problem.md", "input.json"]}
@@ -139,6 +130,25 @@ class ModelingEngine:
         LearningStore(self.root).finalize_problem(run)
         return run
 
+    @staticmethod
+    def _prepare_solver(run: Path, state: RunState, solver: Solver, name: str) -> None:
+        solver_type = type(solver)
+        solver_class = f"{solver_type.__module__}.{solver_type.__qualname__}"
+        source = inspect.getsourcefile(solver_type)
+        snapshot = run / "solver_source.py"
+        source_bytes = Path(source).read_bytes() if source else None
+        source_changed = source_bytes is not None and (
+            not snapshot.is_file() or snapshot.read_bytes() != source_bytes
+        )
+        if state.solver != name or state.solver_class not in (None, solver_class) or source_changed:
+            state.invalidate_from("analysis")
+        if state.solver != name or state.solver_class != solver_class or source_changed:
+            state.solver = name
+            state.solver_class = solver_class
+            state.save(run / "run_state.json")
+        if source_changed:
+            snapshot.write_bytes(source_bytes)
+
     def unlock_comparison(self, run_id: str) -> Path:
         run = self.root / "EXPERIMENTS" / run_id
         state_path = run / "run_state.json"
@@ -178,9 +188,7 @@ class ModelingEngine:
         state = RunState.load(path)
         if state.blind and (state.comparison_unlocked or (run / "blind_seal.json").exists()):
             raise ValueError("盲测已封存，事后改进请另建实验")
-        for name in STAGES[STAGES.index(stage):]:
-            state.completed.pop(name, None)
-        state.current_stage = stage
+        state.invalidate_from(stage)
         state.save(path)
 
     def _save(self, stage: str, run: Path, data: Any) -> None:
