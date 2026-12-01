@@ -237,7 +237,10 @@ M_{e,k}=\left(1-\frac{J_m}{J_{\mathrm{eq}}}\right)\widehat M_{b,k}
         snapshot = run_dir / "source_data.xls"
         if not snapshot.exists():
             shutil.copyfile(source, snapshot)
-        frame = pd.read_excel(snapshot, sheet_name="A题数据", header=None, skiprows=2, usecols=[1, 2, 3], names=["torque_Nm", "rpm", "time_s"])
+        frame = pd.read_excel(
+            snapshot, engine="xlrd", sheet_name="A题数据", header=None, skiprows=2,
+            usecols=[1, 2, 3], names=["torque_Nm", "rpm", "time_s"],
+        )
         frame = frame.apply(pd.to_numeric, errors="coerce").dropna().reset_index(drop=True)
         if frame.empty or frame[["torque_Nm", "rpm", "time_s"]].isna().any().any():
             raise ValueError("2009A 数据为空或含非数值")

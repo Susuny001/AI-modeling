@@ -9,7 +9,7 @@ description = "可恢复、可验证、证据可追溯的中文数学建模实�
 requires-python = ">=3.11"
 dependencies = [
   "numpy", "scipy", "pandas", "sympy", "scikit-learn",
-  "statsmodels", "matplotlib", "openpyxl", "xlrd", "pulp", "networkx"
+  "statsmodels", "matplotlib", "openpyxl", "xlrd>=2.0.2", "pulp", "networkx"
 ]
 
 [project.optional-dependencies]
