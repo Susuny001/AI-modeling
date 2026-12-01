@@ -36,6 +36,9 @@ def render_paper(run_dir: str | Path) -> str:
         lines.append(f"{index}. {question}")
     if not analysis.get("questions"):
         lines.append(analysis.get("problem_summary", "见原始题目文件 problem.md。"))
+    if analysis.get("missing_inputs"):
+        lines += ["", "### 待补充的数据与条件", ""]
+        lines.extend(f"- {item}" for item in analysis["missing_inputs"])
     lines += ["", "## 2. 模型假设与符号", ""]
     for item in derivation.get("assumptions", []):
         lines.append(f"- {item}")
@@ -70,5 +73,6 @@ def render_paper(run_dir: str | Path) -> str:
               "## 参考资料", ""]
     for source in analysis.get("sources", []):
         lines.append(f"- {source}")
-    lines.append("- 全国大学生数学建模竞赛公开题目；具体 URL 和文件哈希见 `sources.json`（如有）。")
+    if (run / "sources.json").is_file():
+        lines.append("- 专项数据来源和文件指纹见 `sources.json`。")
     return "\n".join(lines) + "\n"

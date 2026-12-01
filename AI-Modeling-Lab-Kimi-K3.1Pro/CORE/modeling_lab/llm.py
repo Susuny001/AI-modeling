@@ -27,12 +27,19 @@ class OpenAICompatibleClient:
             payload = json.loads(response.read().decode())
         return payload["choices"][0]["message"]["content"]
 
-    def json(self, system: str, user: str) -> Any:
+    def json(self, system: str, user: str) -> dict[str, Any]:
         text = self.complete(system + "\n只输出一个合法 JSON 对象，不要 Markdown 围栏。", user, True)
         try:
-            return json.loads(text)
+            payload = json.loads(text)
         except json.JSONDecodeError:
             start, end = text.find("{"), text.rfind("}")
-            if start >= 0 and end > start:
-                return json.loads(text[start:end + 1])
-            raise
+            if start < 0 or end <= start:
+                raise
+            payload = json.loads(text[start:end + 1])
+        if not isinstance(payload, dict):
+            raise ValueError("模型响应的 JSON 顶层必须是对象")
+        try:
+            json.dumps(payload, allow_nan=False)
+        except ValueError as error:
+            raise ValueError("模型响应含非有限数值") from error
+        return payload
