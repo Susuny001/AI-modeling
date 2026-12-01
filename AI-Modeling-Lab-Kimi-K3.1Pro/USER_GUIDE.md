@@ -94,7 +94,7 @@ $env:PYTHONPATH = "$pwd\CORE"
 .\.venv\Scripts\python.exe -m modeling_lab.cli run my-2020a
 ```
 
-专项求解会实际计算，可能耗时较长。新实验编号不要与已有编号重复。`auto`目前会走离线演示，不代表“自动求解所有题”。
+专项求解会实际计算，可能耗时较长。新实验编号不要与已有编号重复。未填 `--solver` 的实验会保存为待选择状态。运行时请指定求解器，例如 `run my-2020a --solver 2020A`。离线回归用 `--solver demo` 启动。
 
 ## 5. 中断、重算与恢复
 

@@ -17,7 +17,9 @@ def find_root() -> Path:
 
 
 def get_solver(name: str):
-    if name in {"demo", "auto"}:
+    if name == "auto":
+        raise ValueError("实验尚未选择求解器。用 --solver 指定 2009A、2020A、2021B 或已配置的 generic；只检查流程时选 demo。")
+    if name == "demo":
         return DemoRegressionSolver()
     if name == "generic":
         try:
@@ -63,7 +65,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
     root = find_root()
     engine = ModelingEngine(root)
     if args.command == "new":
@@ -73,9 +76,11 @@ def main(argv: list[str] | None = None) -> int:
         state_path = root / "EXPERIMENTS" / args.run_id / "run_state.json"
         state = read_json(state_path)
         solver_name = args.solver or state.get("solver", "auto")
-        if solver_name == "auto":
-            solver_name = "demo"
-        engine.resume(args.run_id, get_solver(solver_name))
+        try:
+            solver = get_solver(solver_name)
+        except (ValueError, RuntimeError) as error:
+            parser.error(str(error))
+        engine.resume(args.run_id, solver)
         print(f"完成：{root / 'EXPERIMENTS' / args.run_id / 'paper.md'}")
     elif args.command == "status":
         base = root / "EXPERIMENTS"
