@@ -1,12 +1,12 @@
 # 项目状态
 
-更新时间：2026-12-01（Asia/Shanghai）
+更新时间为 2026-12-02（Asia/Shanghai）。
 
 ## 当前基线
 
-独立仓库位于`AI-Modeling-Lab-Kimi-K3.1Pro/`，与Codex项目隔离。Python 3.13虚拟环境、中文命令行、九角色合同、21张基础方法卡、十阶段流水线和持续学习引擎均已建成。
+实验室代码位于 `Susuny001/AI-modeling` 的 `AI-Modeling-Lab-Kimi-K3.1Pro/`。代码包含中文命令行、九角色合同、十阶段流水线和持续学习记录。云端使用干净的 Python 3.12 环境复验。
 
-本轮形成Git `main`首次基线提交；具体提交哈希以`git log -1`为准。第三方源码和虚拟环境不进入主仓库。
+续作变更逐轮测试并推送到 `main`。每次推送都会触发两套回归测试。[运行记录](https://github.com/Susuny001/AI-modeling/actions/workflows/regression.yml)
 
 ## 已完成并实测
 
@@ -15,8 +15,8 @@
 - 三题七维公开论文对照和版本化研究登记完成，均为`COMPLETED_WITH_GAPS`，没有虚构国一、国二。
 - 持续学习现有4道训练复盘、3项提案、3张启用知识卡；2020C作为`HOLDOUT_001`锁定，未用于改进。
 - 开源工具采用矩阵完成：AgentLaboratory与URSA有本地源码证据，MathModelAgent仅网页/README证据；均未整库接入。
-- 最终23项pytest通过；`doctor`显示24张方法卡、0个完整性错误。
-- 三题15个封存文件及2020C四个原始文件的SHA256均匹配。
+- 云端实验室 43 项测试通过，仓库根目录的预测回测另有 9 项测试通过。`doctor` 检查了 24 张方法卡，完整性错误为 0。
+- 回归套件从跟踪的原始题面和附件复跑 2009A、2020A、2021B 的十个阶段。三题 15 个封存文件及 2020C 四个原始文件的 SHA256 均匹配。
 
 ## 主要入口
 
@@ -29,9 +29,9 @@
 ## 恢复入口
 
 1. 先读`USER_GUIDE.md`、本文件、`NEXT_ACTIONS.md`和`KNOWN_ISSUES.md`。
-2. 在项目根目录设置`$env:PYTHONPATH = "$pwd\CORE"`。
-3. 用`.venv\Scripts\python.exe -m modeling_lab.cli doctor`检查环境。
-4. 用`.venv\Scripts\python.exe -m modeling_lab.cli status`查看实验；从`run_state.json`首个未完成阶段恢复。
+2. 在实验室目录按中文手册安装依赖。
+3. 用 `python -m modeling_lab.cli doctor` 检查环境。这里的 `python` 指虚拟环境中的解释器。
+4. 用 `python -m modeling_lab.cli status` 查看实验，再从 `run_state.json` 记录的首个未完成阶段恢复。
 5. 不要改动已封存文件；事后改进另建实验或研究产物。
 
 ## 能力边界

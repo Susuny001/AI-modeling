@@ -14,32 +14,33 @@
 
 ## 2. 第一次打开
 
-在PowerShell 7中进入项目根目录：
+需要 Python 3.11 或更新版本。以下命令从仓库根目录开始。
+
+**Windows PowerShell**
 
 ```powershell
-cd "C:\Users\29380\Doubao\chats\2026-12-01\new-chat-2\AI-Modeling-Lab-Kimi-K3.1Pro"
-$env:PYTHONPATH = "$pwd\CORE"
-.\.venv\Scripts\python.exe -m modeling_lab.cli doctor
-```
-
-本机依赖已经安装，不用重复安装。看到“完整性错误：0”即可。每个新PowerShell窗口都要重新设置`PYTHONPATH`。
-
-Windows解压目录不要太深，否则可能超过旧式路径长度限制；可先解压到`D:\AI-Modeling-Lab`或本机其他较短目录。仓库通过`.gitattributes`固定文本使用LF换行，避免换行转换改变知识卡和封存文件哈希。
-
-换电脑时，建议使用Python 3.11或更新版本，在项目根目录重新创建环境：
-
-```powershell
-py -3.13 -m venv .venv
+cd AI-Modeling-Lab-Kimi-K3.1Pro
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-$env:PYTHONPATH = "$pwd\CORE"
 .\.venv\Scripts\python.exe -m modeling_lab.cli doctor
 ```
 
-若新电脑的Python命令不是`py -3.13`，换成该电脑实际的Python 3.11+命令。官方2009A旧XLS需要`xlrd`，已列入项目依赖。
+若已安装其他受支持的 Python 版本，将 `py -3.12` 换成本机对应的命令。Windows 建议使用较短的仓库路径，以免超过旧式路径长度限制。
+
+**Linux 和 macOS**
+
+```sh
+cd AI-Modeling-Lab-Kimi-K3.1Pro
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[dev]'
+.venv/bin/python -m modeling_lab.cli doctor
+```
+
+安装后，`doctor` 应显示“完整性错误：0”。项目依赖包括读取 2009A 附件所需的 `xlrd`。
 
 ## 3. 最常用的命令
 
-以下命令都假定已经执行上一节的`cd`和`PYTHONPATH`设置。
+以下示例从实验室目录运行。Linux 和 macOS 将命令中的 `.\.venv\Scripts\python.exe` 换成 `.venv/bin/python`。
 
 查看所有实验：
 
@@ -72,7 +73,7 @@ $env:PYTHONPATH = "$pwd\CORE"
 .\.venv\Scripts\python.exe -m pytest tests -q
 ```
 
-本次交付基线是23项通过；只有旧XLS读取组件的未来弃用警告。
+测试套件会在临时目录复跑 2009A、2020A 和 2021B，并验证盲测封存及保留题文件指纹。每次推送也会触发同一套回归。[GitHub Actions 运行记录](https://github.com/Susuny001/AI-modeling/actions/workflows/regression.yml)
 
 ## 4. 新建和运行实验
 
@@ -219,7 +220,7 @@ $env:PYTHONPATH = "$pwd\CORE"
 
 **中文字体或图中文字异常**：数值CSV和JSON仍是主证据；检查本机中文字体。当前没有自动证明所有Windows字体环境都一致。
 
-**旧XLS读取警告**：本次只是未来弃用提醒，不影响23项测试通过；升级依赖后应重跑2009A回归。
+**旧 XLS 读取警告**。Pandas 3.1 仍支持实验室使用的 `xlrd` 引擎。升级 Pandas 后请查看 2009A 回归结果。
 
 **想判断是否达到国奖水平**：当前不能。需要外部专家或正式竞赛评审，系统自审不能替代。
 
