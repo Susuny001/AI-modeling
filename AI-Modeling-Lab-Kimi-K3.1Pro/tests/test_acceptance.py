@@ -22,6 +22,15 @@ class FailOnceSolver(DemoRegressionSolver):
         return super().solve(run_dir, problem)
 
 
+class ValidationGateSolver(DemoRegressionSolver):
+    status = "FAIL"
+
+    def validate(self, run_dir, problem):
+        data = super().validate(run_dir, problem)
+        data["checks"].append({"name": "受控验证检查", "status": self.status, "detail": "测试证据"})
+        return data
+
+
 def make_problem(tmp_path: Path) -> Path:
     path = tmp_path / "problem.md"
     path.write_text("受控回归演示：比较线性与二次模型。", encoding="utf-8")
@@ -65,6 +74,28 @@ def test_changed_artifact_invalidates_itself_and_downstream(tmp_path):
     assert len(state["completed"]) == 10
     assert read_json(run / "analysis.json")["summary"] != "受控篡改标记"
     assert state["completed"]["paper"]["finished_at"] >= original_paper_time
+
+
+def test_validation_failure_is_recorded_and_blocks_the_paper(tmp_path):
+    engine = ModelingEngine(tmp_path)
+    run = engine.new_run("validation-gate", make_problem(tmp_path), "controlled")
+    solver = ValidationGateSolver()
+
+    with pytest.raises(ValueError, match="受控验证检查"):
+        engine.resume(run.name, solver)
+
+    state = read_json(run / "run_state.json")
+    assert state["current_stage"] == "validation"
+    assert len(state["completed"]) == 6
+    assert state["failures"][-1]["stage"] == "validation"
+    assert read_json(run / "validation.json")["checks"][-1]["status"] == "FAIL"
+    assert not (run / "paper.md").exists()
+
+    solver.status = "PASS"
+    engine.resume(run.name, solver)
+    state = read_json(run / "run_state.json")
+    assert state["completed"]["validation"]["checks"][-1]["status"] == "PASS"
+    assert "paper" in state["completed"]
 
 
 def test_blind_seal_tamper_is_blocked(tmp_path):

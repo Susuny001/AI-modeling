@@ -100,6 +100,7 @@ class ModelingEngine:
                     data = solver.validate(run, problem)
                     self._save(stage, run, data)
                     checks = [Check("验证解释", "PASS" if data.get("interpretation") else "FAIL", "实验必须有文字解释")]
+                    checks.extend(Check(**item) for item in data.get("checks", ()))
                 elif stage == "improvement":
                     data = solver.improve(run, problem)
                     self._save(stage, run, data)

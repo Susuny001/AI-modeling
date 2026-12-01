@@ -63,8 +63,9 @@ class RunState:
     def complete(self, stage: str, artifacts: list[dict[str, Any]], checks: list[Check]) -> None:
         if stage not in STAGES:
             raise ValueError(stage)
-        if any(c.status == "FAIL" for c in checks):
-            raise ValueError(f"{stage} 存在 FAIL，不能标记完成")
+        failed = [check.name for check in checks if check.status == "FAIL"]
+        if failed:
+            raise ValueError(f"{stage} 存在 FAIL：{', '.join(failed)}")
         self.completed[stage] = {
             "finished_at": now_iso(), "artifacts": artifacts,
             "checks": [asdict(c) for c in checks],
