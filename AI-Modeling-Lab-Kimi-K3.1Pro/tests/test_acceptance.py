@@ -103,12 +103,31 @@ def test_blind_seal_tamper_is_blocked(tmp_path):
     engine.new_run("blind-guard", make_problem(tmp_path), "controlled", blind=True)
     solver = DemoRegressionSolver()
     engine.resume("blind-guard", solver)
-    engine.unlock_comparison("blind-guard")
+    seal = engine.unlock_comparison("blind-guard")
+    original_seal = seal.read_bytes()
+    assert engine.unlock_comparison("blind-guard").read_bytes() == original_seal
     run = tmp_path / "EXPERIMENTS/blind-guard"
     sealed_text = (run / "paper.md").read_text(encoding="utf-8")
     (run / "paper.md").write_text(sealed_text + "\n受控篡改", encoding="utf-8")
     with pytest.raises(RuntimeError, match="盲测封存文件已改变"):
         engine.resume("blind-guard", solver)
+    with pytest.raises(RuntimeError, match="盲测封存文件已改变"):
+        engine.unlock_comparison("blind-guard")
+    with pytest.raises(ValueError, match="盲测已封存"):
+        engine.reopen("blind-guard", "analysis")
+    assert seal.read_bytes() == original_seal
+
+
+def test_first_seal_rejects_stale_stage_artifacts(tmp_path):
+    engine = ModelingEngine(tmp_path)
+    run = engine.new_run("stale-paper", make_problem(tmp_path), "demo", blind=True)
+    engine.resume(run.name, DemoRegressionSolver())
+    (run / "paper.md").write_text("人工编辑草稿。", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="paper 阶段的产物已改变"):
+        engine.unlock_comparison(run.name)
+
+    assert not (run / "blind_seal.json").exists()
 
 
 def test_generated_code_static_guards_reject_import_and_eval():

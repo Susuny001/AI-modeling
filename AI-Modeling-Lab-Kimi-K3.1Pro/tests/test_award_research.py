@@ -1,11 +1,12 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import pytest
 
 from modeling_lab.award_research import validate_award_study
+from modeling_lab.demo import DemoRegressionSolver
+from modeling_lab.engine import ModelingEngine
 from modeling_lab.learning import LearningStore
 from modeling_lab.utils import read_json, write_json
 
@@ -24,17 +25,6 @@ def _study(root: Path, report: Path, content: Path) -> dict:
     }
 
 
-def _experiment(root: Path) -> Path:
-    run = root / "EXPERIMENTS" / "award-test"
-    run.mkdir(parents=True)
-    (run / "problem.md").write_text("测试题", encoding="utf-8")
-    write_json(run / "run_state.json", {
-        "run_id": "award-test", "title": "2009A 测试", "blind": True,
-        "comparison_unlocked": False, "completed": {str(i): {} for i in range(10)},
-    })
-    return run
-
-
 def test_award_claim_requires_official_evidence_and_comparable_metrics(tmp_path: Path):
     report = tmp_path / "report.md"
     report.write_text("问题拆解 模型选择及创新 数学推导 算法与计算 实验设计 结果分析 论文结构和表达\n无法核实，不得虚构。", encoding="utf-8")
@@ -49,9 +39,12 @@ def test_award_claim_requires_official_evidence_and_comparable_metrics(tmp_path:
 
 
 def test_blind_seal_gate_and_versioned_award_registration(tmp_path: Path):
-    run = _experiment(tmp_path)
+    problem = tmp_path / "problem.md"
+    problem.write_text("测试题", encoding="utf-8")
+    engine = ModelingEngine(tmp_path)
+    run = engine.new_run("award-test", problem, "demo", blind=True)
+    engine.resume(run.name, DemoRegressionSolver())
     store = LearningStore(tmp_path)
-    store.register_problem(run)
     report = tmp_path / "report.md"
     report.write_text("问题拆解 模型选择及创新 数学推导 算法与计算 实验设计 结果分析 论文结构和表达\n无法核实，不得虚构。", encoding="utf-8")
     content = tmp_path / "paper.txt"
@@ -60,10 +53,7 @@ def test_blind_seal_gate_and_versioned_award_registration(tmp_path: Path):
     write_json(study_path, _study(tmp_path, report, content))
     with pytest.raises(ValueError, match="盲测尚未封存"):
         store.register_award_research(run, study_path)
-    state_path = run / "run_state.json"
-    state = read_json(state_path)
-    state["comparison_unlocked"] = True
-    write_json(state_path, state)
+    engine.unlock_comparison(run.name)
     first = store.register_award_research(run, study_path)
     second = store.register_award_research(run, study_path)
     assert first["status"] == "COMPLETED"
@@ -71,3 +61,7 @@ def test_blind_seal_gate_and_versioned_award_registration(tmp_path: Path):
     saved = read_json(tmp_path / "CONTINUOUS_LEARNING_ENGINE" / "AWARD_RESEARCH" / "PROBLEM_001" / "latest.json")
     assert saved["report_sha256"]
     assert saved["sources"][0]["award_status"] == "VERIFIED"
+
+    (run / "paper.md").write_text("人工编辑草稿。", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="盲测封存文件已改变"):
+        store.register_award_research(run, study_path)

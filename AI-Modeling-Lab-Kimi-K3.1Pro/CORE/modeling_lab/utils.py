@@ -65,3 +65,8 @@ def require_within(path: str | Path, root: str | Path) -> Path:
     if p != r and r not in p.parents:
         raise ValueError(f"路径越出项目边界：{p}")
     return p
+
+
+def artifact_matches(base: Path, evidence: dict[str, Any]) -> bool:
+    path = require_within(base / evidence["path"], base)
+    return path.is_file() and sha256_file(path) == evidence["sha256"]

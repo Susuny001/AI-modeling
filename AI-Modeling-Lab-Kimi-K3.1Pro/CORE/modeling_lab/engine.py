@@ -5,12 +5,12 @@ import shutil
 from pathlib import Path
 from typing import Any, Protocol
 
-from .contracts import Check, RunState, STAGES
+from .contracts import BLIND_ARTIFACTS, STAGES, Check, RunState, verify_blind_seal
 from .knowledge import load_project_cards, rank_methods
 from .learning import LearningStore
 from .paper import render_paper
 from .review import audit_result
-from .utils import atomic_write_text, file_evidence, now_iso, read_json, sha256_file, write_json
+from .utils import artifact_matches, atomic_write_text, file_evidence, now_iso, read_json, write_json
 
 
 class Solver(Protocol):
@@ -46,11 +46,8 @@ class ModelingEngine:
             raise FileNotFoundError(run)
         state_path = run / "run_state.json"
         state = RunState.load(state_path)
-        if state.blind and state.comparison_unlocked:
-            seal = read_json(run / "blind_seal.json")
-            changed = [item["path"] for item in seal["artifacts"] if sha256_file(run / item["path"]) != item["sha256"]]
-            if changed:
-                raise RuntimeError(f"盲测封存文件已改变：{changed}；请另建实验做事后改进，不能覆盖盲测成绩")
+        if state.blind and (state.comparison_unlocked or (run / "blind_seal.json").exists()):
+            verify_blind_seal(run)
             return run
         LearningStore(self.root).register_problem(run)
         problem = (run / "problem.md").read_text(encoding="utf-8")
@@ -148,16 +145,29 @@ class ModelingEngine:
         state = RunState.load(state_path)
         if not state.blind:
             raise ValueError("只有标记为 blind 的实验需要盲测封存")
-        if len(state.completed) != 10 or any(c.get("status") == "FAIL" for c in state.completed.get("review", {}).get("checks", [])):
+        seal_path = run / "blind_seal.json"
+        if state.comparison_unlocked or seal_path.exists():
+            verify_blind_seal(run)
+            if not state.comparison_unlocked:
+                state.comparison_unlocked = True
+                state.save(state_path)
+            return seal_path
+        if any(stage not in state.completed for stage in STAGES) or any(
+            check["status"] == "FAIL"
+            for stage in STAGES for check in state.completed[stage]["checks"]
+        ):
             raise ValueError("十阶段和最终审查尚未全部通过，不能解锁公开论文对照")
-        names = ["result.json", "paper.md", "review.json", "derivation.md"]
+        for stage in STAGES:
+            if not self._artifacts_valid(run, state.completed[stage]["artifacts"]):
+                raise ValueError(f"{stage} 阶段的产物已改变或缺失，请先用 resume 重算")
+        names = list(BLIND_ARTIFACTS)
         if (run / "independent_math_review.json").exists():
             names.append("independent_math_review.json")
         seal = {"run_id": run_id, "sealed_at": now_iso(), "artifacts": [file_evidence(run / name, run) for name in names], "rule": "公开对照不得改写这些文件；事后改进另建实验。"}
-        write_json(run / "blind_seal.json", seal)
+        write_json(seal_path, seal)
         state.comparison_unlocked = True
         state.save(state_path)
-        return run / "blind_seal.json"
+        return seal_path
 
     def reopen(self, run_id: str, stage: str) -> None:
         """从指定阶段重新审查/计算，并显式使所有下游产物失效。"""
@@ -166,6 +176,8 @@ class ModelingEngine:
         run = self.root / "EXPERIMENTS" / run_id
         path = run / "run_state.json"
         state = RunState.load(path)
+        if state.blind and (state.comparison_unlocked or (run / "blind_seal.json").exists()):
+            raise ValueError("盲测已封存，事后改进请另建实验")
         for name in STAGES[STAGES.index(stage):]:
             state.completed.pop(name, None)
         state.current_stage = stage
@@ -188,14 +200,7 @@ class ModelingEngine:
 
     @staticmethod
     def _artifacts_valid(run: Path, artifacts: list[dict[str, Any]]) -> bool:
-        from .utils import sha256_file
-        if not artifacts:
-            return False
-        for artifact in artifacts:
-            path = run / artifact["path"]
-            if not path.exists() or sha256_file(path) != artifact["sha256"]:
-                return False
-        return True
+        return bool(artifacts) and all(artifact_matches(run, item) for item in artifacts)
 
 
 def json_text(data: Any) -> str:

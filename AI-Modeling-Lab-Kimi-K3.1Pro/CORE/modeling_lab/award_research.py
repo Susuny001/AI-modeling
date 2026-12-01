@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from .contracts import STAGES, verify_blind_seal
 from .utils import read_json, require_within, sha256_file, write_json
 
 AWARD_STATES = {"VERIFIED", "UNVERIFIED", "CONFLICT_RESOLVED"}
@@ -74,10 +75,12 @@ def validate_award_study(root: str | Path, study: dict[str, Any]) -> list[str]:
 def register_award_study(store: Any, run_dir: str | Path, study_path: str | Path) -> dict[str, Any]:
     run = Path(run_dir).resolve()
     run_state = read_json(run / "run_state.json")
-    if len(run_state.get("completed", {})) != 10:
+    if not all(stage in run_state.get("completed", {}) for stage in STAGES):
         raise ValueError("独立求解、初稿和审查未完成，不能进入事后优秀论文对照")
-    if run_state.get("blind") and not run_state.get("comparison_unlocked"):
-        raise ValueError("盲测尚未封存解锁，禁止提前读取获奖论文")
+    if run_state.get("blind"):
+        if not run_state.get("comparison_unlocked"):
+            raise ValueError("盲测尚未封存解锁，禁止提前读取获奖论文")
+        verify_blind_seal(run)
     pid, item, state = store._find_problem(run_state["run_id"])
     source = require_within(study_path, store.root)
     study = read_json(source)

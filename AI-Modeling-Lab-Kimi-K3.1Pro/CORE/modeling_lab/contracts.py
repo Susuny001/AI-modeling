@@ -4,12 +4,28 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .utils import now_iso, read_json, write_json
+from .utils import artifact_matches, now_iso, read_json, write_json
 
 STAGES = [
     "intake", "analysis", "research", "candidates", "derivation",
     "solve", "validation", "improvement", "review", "paper",
 ]
+
+BLIND_ARTIFACTS = ("result.json", "paper.md", "review.json", "derivation.md")
+
+
+def verify_blind_seal(run: Path) -> Path:
+    seal_path = run / "blind_seal.json"
+    if not seal_path.is_file():
+        raise RuntimeError("缺少盲测封存文件 blind_seal.json")
+    seal = read_json(seal_path)
+    artifacts = seal["artifacts"]
+    if seal["run_id"] != run.name or not set(BLIND_ARTIFACTS).issubset(item["path"] for item in artifacts):
+        raise RuntimeError("盲测封存清单与实验不一致")
+    changed = [item["path"] for item in artifacts if not artifact_matches(run, item)]
+    if changed:
+        raise RuntimeError(f"盲测封存文件已改变或缺失：{changed}；事后改进请另建实验")
+    return seal_path
 
 
 @dataclass
