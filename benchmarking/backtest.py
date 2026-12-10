@@ -54,6 +54,8 @@ def read_daily(path: Path) -> list[Observation]:
 
 def forecast(history: list[float], horizon: int, method: str) -> list[float]:
     """Predict using only the observations supplied up to the cutoff."""
+    if len(history) > 7 and method in ("weekday", "mean7"):
+        history = history[-7:]
     if method == "weekday-median3":
         recent = history[-21:]
         week = [median(recent[i::7]) for i in range(7)]

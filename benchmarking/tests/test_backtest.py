@@ -3,7 +3,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from benchmarking.backtest import Observation, evaluate, read_daily
+from benchmarking.backtest import Observation, evaluate, forecast, read_daily
 
 
 class ReadDailyTests(unittest.TestCase):
@@ -34,6 +34,16 @@ class ReadDailyTests(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaises(ValueError):
                     self.read_csv(f"date,value\n2024-01-01,{value}\n")
+
+
+class DirectForecastTests(unittest.TestCase):
+    def test_weekday_repeats_the_last_seven_sales(self):
+        history = list(range(1, 8)) + list(range(11, 18))
+        self.assertEqual(forecast(history, 8, "weekday"), [11, 12, 13, 14, 15, 16, 17, 11])
+
+    def test_mean7_averages_only_the_last_seven_sales(self):
+        history = list(range(1, 8)) + list(range(11, 18))
+        self.assertEqual(forecast(history, 2, "mean7"), [14, 14])
 
 
 class EvaluateTests(unittest.TestCase):
