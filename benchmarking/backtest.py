@@ -5,6 +5,7 @@ import csv
 import json
 from dataclasses import dataclass
 from datetime import date
+from itertools import chain
 from math import fsum, isfinite
 from pathlib import Path
 from statistics import fmean
@@ -81,21 +82,26 @@ def evaluate(
         raise ValueError(f"{method} requires {lookback} observations by the first cutoff")
 
     values = [row.value for row in observations]
-    errors = []
-    actuals = []
-    for cutoff in range(start, end + 1):
-        history = values[cutoff + 1 - lookback:cutoff + 1]
-        predictions = forecast(history, horizon, method)
-        future = values[cutoff + 1:cutoff + 1 + horizon]
-        for actual, prediction in zip(future, predictions, strict=True):
-            actuals.append(actual)
-            errors.append(abs(actual - prediction))
-    total_error = fsum(errors)
-    total_actual = fsum(actuals)
+    cutoffs = range(start, end + 1)
+    count = len(cutoffs) * horizon
+
+    def absolute_errors():
+        for cutoff in cutoffs:
+            past = values[cutoff + 1 - lookback:cutoff + 1]
+            predictions = forecast(past, horizon, method)
+            future = values[cutoff + 1:cutoff + 1 + horizon]
+            for actual, prediction in zip(future, predictions, strict=True):
+                yield abs(actual - prediction)
+
+    # Keep fsum's original summation order without retaining every prediction.
+    total_error = fsum(absolute_errors())
+    total_actual = fsum(chain.from_iterable(
+        values[c + 1:c + 1 + horizon] for c in cutoffs
+    ))
     return {
-        "windows": end - start + 1,
-        "predictions": len(errors),
-        "mae": total_error / len(errors),
+        "windows": len(cutoffs),
+        "predictions": count,
+        "mae": total_error / count,
         "wape": total_error / total_actual if total_actual else None,
     }
 
