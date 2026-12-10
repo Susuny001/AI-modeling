@@ -110,11 +110,14 @@ def evaluate(
     total_actual = fsum(chain.from_iterable(
         values[c + 1:c + 1 + horizon] for c in cutoffs
     ))
+    wape = total_error / total_actual if total_actual else None
+    if wape is not None and not isfinite(wape):
+        raise OverflowError("Overall WAPE exceeds the supported numeric range")
     return {
         "windows": len(cutoffs),
         "predictions": count,
         "mae": total_error / count,
-        "wape": total_error / total_actual if total_actual else None,
+        "wape": wape,
     }
 
 

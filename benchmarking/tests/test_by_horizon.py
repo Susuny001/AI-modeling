@@ -74,6 +74,21 @@ class ByHorizonTests(unittest.TestCase):
                 self.assertAlmostEqual(report['mae'], fsum(losses) / 144)
                 self.assertAlmostEqual(report['wape'], fsum(losses) / fsum(observed))
 
+    def test_cli_reports_overall_wape_overflow_without_a_traceback(self):
+        with tempfile.TemporaryDirectory() as temp:
+            csv_path = Path(temp) / 'extreme.csv'
+            csv_path.write_text('date,value\n2030-01-01,2\n2030-01-02,1e-320\n', encoding='utf-8')
+            common = [sys.executable, '-B', '-m', 'benchmarking.backtest', str(csv_path),
+                      '--first-cutoff', '2030-01-01', '--last-cutoff', '2030-01-01', '--horizon', '1']
+            for opts in ([], ['--by-horizon']):
+                with self.subTest(opts=opts):
+                    result = subprocess.run(common + opts, cwd=ROOT, capture_output=True,
+                                            text=True, timeout=15)
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertEqual(result.stdout, '')
+                    self.assertIn('Overall WAPE exceeds the supported numeric range', result.stderr)
+                    self.assertNotIn('Traceback', result.stderr)
+
     def test_cli_is_opt_in_in_single_and_compare_modes(self):
         with tempfile.TemporaryDirectory() as temp:
             csv_path = Path(temp) / 'synthetic.csv'
