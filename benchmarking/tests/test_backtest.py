@@ -80,3 +80,18 @@ class EvaluateTests(unittest.TestCase):
             with self.subTest(method=method):
                 with self.assertRaisesRegex(ValueError, "requires 7 observations"):
                     evaluate(self.sales, self.sales[1].day, self.sales[1].day, 1, method=method)
+
+    def test_direct_evaluation_rejects_irregular_dates(self):
+        for days in ((1, 3, 4), (1, 1, 2), (2, 1, 3)):
+            with self.subTest(days=days):
+                sales = [Observation(date(2024, 1, day), value)
+                         for day, value in zip(days, (5, 50, 4))]
+                with self.assertRaisesRegex(ValueError, "consecutive and ascending"):
+                    evaluate(sales, sales[0].day, sales[0].day, 1)
+
+    def test_direct_evaluation_accepts_consecutive_leap_dates(self):
+        sales = [Observation(date(2024, 2, 28), 5), Observation(date(2024, 2, 29), 9),
+                 Observation(date(2024, 3, 1), 5)]
+        result = evaluate(sales, sales[0].day, sales[1].day, 1)
+        self.assertEqual(result["mae"], 4)
+        self.assertEqual(result["wape"], 8 / 14)

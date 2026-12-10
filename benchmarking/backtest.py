@@ -80,7 +80,12 @@ def evaluate(
     if start < lookback - 1:
         raise ValueError(f"{method} requires {lookback} observations by the first cutoff")
 
-    values = [row.value for row in observations]
+    first_ordinal = observations[0].day.toordinal()
+    values = []
+    for offset, row in enumerate(observations):
+        if row.day.toordinal() != first_ordinal + offset:
+            raise ValueError("observation dates must be consecutive and ascending")
+        values.append(row.value)
     errors = []
     actuals = []
     for cutoff in range(start, end + 1):
