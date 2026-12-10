@@ -106,6 +106,37 @@ def evaluate(
     }
 
 
+def evaluate_by_horizon(
+    observations: list[Observation], first_cutoff: date, last_cutoff: date,
+    horizon: int, method: str = "last",
+) -> dict:
+    """Add one diagnostic row per forecast lead without storing the forecast matrix."""
+    summary = evaluate(observations, first_cutoff, last_cutoff, horizon, method)
+    # These are forecast periods, not history lengths: mean7 uses seven days
+    # of history but issues one constant forecast for all leads at a cutoff.
+    periods = {"last": 1, "weekday": 7, "mean7": 1}
+    if method not in periods:
+        raise ValueError(f"per-horizon diagnostics unavailable for {method}")
+    period = periods[method]
+    values = [row.value for row in observations]
+    start = (first_cutoff - observations[0].day).days
+    cutoffs = range(start, start + (last_cutoff - first_cutoff).days + 1)
+    lookback = LOOKBACK[method]
+    patterns = [forecast(values[c + 1 - lookback:c + 1], period, method) for c in cutoffs]
+    rows = []
+    for lead in range(1, horizon + 1):
+        slot = (lead - 1) % period
+        loss = fsum(abs(values[c + lead] - pattern[slot])
+                    for c, pattern in zip(cutoffs, patterns, strict=True))
+        actual = fsum(values[c + lead] for c in cutoffs)
+        wape = loss / actual if actual else None
+        if wape is not None and not isfinite(wape):
+            raise OverflowError(f"WAPE for lead {lead} exceeds the supported numeric range")
+        rows.append({"lead_days": lead, "predictions": len(cutoffs),
+                     "mae": loss / len(cutoffs), "wape": wape})
+    return {**summary, "by_horizon": rows}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path, help="input CSV with date,value columns")
@@ -115,14 +146,16 @@ def main() -> None:
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--method", choices=LOOKBACK, default="last")
     selection.add_argument("--compare", action="store_true", help="compare all methods on the same dates")
+    parser.add_argument("--by-horizon", action="store_true", help="include MAE and WAPE for each forecast lead")
     args = parser.parse_args()
     try:
         observations = read_daily(args.csv)
         window = (observations, args.first_cutoff, args.last_cutoff, args.horizon)
+        evaluator = evaluate_by_horizon if args.by_horizon else evaluate
         if args.compare:
-            results = {method: evaluate(*window, method=method) for method in LOOKBACK}
+            results = {method: evaluator(*window, method=method) for method in LOOKBACK}
         else:
-            results = evaluate(*window, method=args.method)
+            results = evaluator(*window, method=args.method)
     except (OSError, ValueError, OverflowError, csv.Error) as error:
         parser.error(str(error))
     print(json.dumps(results, indent=2, allow_nan=False))

@@ -14,6 +14,8 @@ python -B -m unittest discover -s benchmarking/tests -v
 
 回测每天向前移动一次预测截止日，截止日当天的数据可用于预测。默认评估接下来的 7 天。用 `--method` 运行单个基线，或用 `--compare` 在相同日期上比较三个基线。
 
+在上面的命令末尾加 `--by-horizon` 可同时查看提前 1 天、2 天直到指定天数的误差；也可与 `--method` 一起使用。每个 `by_horizon` 条目按 `lead_days` 区分，`predictions` 是该提前天数的预测次数。某一提前天数的实测销量全为零时，该条 WAPE 为 `null`，其绝对误差仍计入总体指标。因此不要把分项 WAPE 直接平均。
+
 | 基线 | 预测方法 |
 | --- | --- |
 | `last`（默认） | 用截止日销量预测每一天 |
