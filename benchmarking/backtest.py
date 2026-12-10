@@ -8,10 +8,11 @@ from datetime import date
 from itertools import chain
 from math import fsum, isfinite
 from pathlib import Path
-from statistics import fmean
+from statistics import fmean, median
 
 
-LOOKBACK = {"last": 1, "weekday": 7, "mean7": 7}
+COMPARE_METHODS = ("last", "weekday", "mean7")
+LOOKBACK = {"last": 1, "weekday": 7, "mean7": 7, "weekday-median3": 21}
 
 
 @dataclass(frozen=True)
@@ -53,6 +54,10 @@ def read_daily(path: Path) -> list[Observation]:
 
 def forecast(history: list[float], horizon: int, method: str) -> list[float]:
     """Predict using only the observations supplied up to the cutoff."""
+    if method == "weekday-median3":
+        recent = history[-21:]
+        week = [median(recent[i::7]) for i in range(7)]
+        return [week[lead % 7] for lead in range(horizon)]
     if method == "weekday":
         return [history[lead % 7] for lead in range(horizon)]
     prediction = fmean(history) if method == "mean7" else history[-1]
@@ -114,7 +119,7 @@ def evaluate_by_horizon(
     summary = evaluate(observations, first_cutoff, last_cutoff, horizon, method)
     # These are forecast periods, not history lengths: mean7 uses seven days
     # of history but issues one constant forecast for all leads at a cutoff.
-    periods = {"last": 1, "weekday": 7, "mean7": 1}
+    periods = {"last": 1, "weekday": 7, "mean7": 1, "weekday-median3": 7}
     if method not in periods:
         raise ValueError(f"per-horizon diagnostics unavailable for {method}")
     period = periods[method]
@@ -153,7 +158,7 @@ def main() -> None:
         window = (observations, args.first_cutoff, args.last_cutoff, args.horizon)
         evaluator = evaluate_by_horizon if args.by_horizon else evaluate
         if args.compare:
-            results = {method: evaluator(*window, method=method) for method in LOOKBACK}
+            results = {method: evaluator(*window, method=method) for method in COMPARE_METHODS}
         else:
             results = evaluator(*window, method=args.method)
     except (OSError, ValueError, OverflowError, csv.Error) as error:
