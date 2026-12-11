@@ -22,7 +22,12 @@ python -B -m unittest discover -s benchmarking/tests -v
 | `weekday` | 按顺序重复截止日往前七天的销量，包含截止日 |
 | `mean7` | 用截止日往前七天销量的均值预测每一天，包含截止日 |
 
-用 `--method weekday-median3` 可单独测试一个可选基线：取最近三周中与目标同星期几的销量中位数，至少需要连续 21 天历史。示例数据可用 `--first-cutoff 2024-01-21 --last-cutoff 2024-01-21`。默认方法和 `--compare` 的三项均不变。
+用 `--method weekday-median3` 可单独测试一个可选基线：取最近三周中与目标同星期几的销量中位数，至少需要连续 21 天历史。示例数据可用 `--first-cutoff 2024-01-21 --last-cutoff 2024-01-21`。默认方法和 `--compare` 的三项均不变。要在相同日期上一并比较所有方法，用 `--all-methods`。最早的截止日必须满足所有方法的历史长度要求（目前为 21 天）；不会跳过历史不足的方法。`--by-horizon` 同样适用。
+
+```sh
+python -B -m benchmarking.backtest benchmarking/fixtures/daily_sales.csv \
+  --first-cutoff 2024-01-21 --last-cutoff 2024-01-21 --all-methods
+```
 
 每个截止日和预测天数的组合计入一次。MAE 是平均绝对误差，单位与原始销量一致。WAPE 是绝对误差之和除以实测销量之和，实测销量合计为 0 时输出 `null`。
 

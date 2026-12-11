@@ -179,15 +179,17 @@ def main() -> None:
     parser.add_argument("--horizon", type=int, default=7)
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--method", choices=LOOKBACK, default="last")
-    selection.add_argument("--compare", action="store_true", help="compare all methods on the same dates")
+    selection.add_argument("--compare", action="store_true", help="compare the three standard baselines on the same dates")
+    selection.add_argument("--all-methods", action="store_true", help="compare all registered methods on the same dates")
     parser.add_argument("--by-horizon", action="store_true", help="include MAE and WAPE for each forecast lead")
     args = parser.parse_args()
     try:
         observations = read_daily(args.csv)
         window = (observations, args.first_cutoff, args.last_cutoff, args.horizon)
         evaluator = evaluate_by_horizon if args.by_horizon else evaluate
-        if args.compare:
-            results = {method: evaluator(*window, method=method) for method in COMPARE_METHODS}
+        if args.compare or args.all_methods:
+            methods = LOOKBACK if args.all_methods else COMPARE_METHODS
+            results = {method: evaluator(*window, method=method) for method in methods}
         else:
             results = evaluator(*window, method=args.method)
     except (OSError, ValueError, OverflowError, csv.Error) as error:
