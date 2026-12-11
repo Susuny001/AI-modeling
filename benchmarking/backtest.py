@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import date
 from itertools import chain
 from math import fsum, isfinite
+from operator import sub
 from pathlib import Path
 from statistics import fmean, median
 
@@ -139,13 +140,18 @@ def evaluate_by_horizon(
     start = (first_cutoff - observations[0].day).days
     cutoffs = range(start, start + (last_cutoff - first_cutoff).days + 1)
     lookback = LOOKBACK[method]
-    patterns = [forecast(values[c + 1 - lookback:c + 1], period, method) for c in cutoffs]
+    # Group each cutoff's forecast by repeating slot, keeping cutoff order.
+    columns = [[] for _ in range(period)]
+    for cutoff in cutoffs:
+        pattern = forecast(values[cutoff + 1 - lookback:cutoff + 1], period, method)
+        for column, prediction in zip(columns, pattern, strict=True):
+            column.append(prediction)
     rows = []
     for lead in range(1, horizon + 1):
         slot = (lead - 1) % period
-        loss = fsum(abs(values[c + lead] - pattern[slot])
-                    for c, pattern in zip(cutoffs, patterns, strict=True))
-        actual = fsum(values[c + lead] for c in cutoffs)
+        actuals = values[cutoffs.start + lead:cutoffs.stop + lead]
+        loss = fsum(map(abs, map(sub, actuals, columns[slot])))
+        actual = fsum(actuals)
         wape = loss / actual if actual else None
         if wape is not None and not isfinite(wape):
             raise OverflowError(f"WAPE for lead {lead} exceeds the supported numeric range")
