@@ -55,6 +55,17 @@ def read_daily(path: Path) -> list[Observation]:
 
 def forecast(history: list[float], horizon: int, method: str) -> list[float]:
     """Predict using only the observations supplied up to the cutoff."""
+    if horizon < 1:
+        raise ValueError("horizon must be at least one day")
+    if method not in LOOKBACK:
+        raise ValueError(f"unknown forecasting method: {method}")
+    if len(history) < LOOKBACK[method]:
+        raise ValueError(f"{method} requires at least {LOOKBACK[method]} daily sales values")
+    return _forecast(history, horizon, method)
+
+
+def _forecast(history: list[float], horizon: int, method: str) -> list[float]:
+    """Forecast with validated method, horizon and history length."""
     if len(history) > 7 and method in ("weekday", "mean7"):
         history = history[-7:]
     if method == "weekday-median3":
@@ -103,7 +114,7 @@ def evaluate(
     def absolute_errors():
         for cutoff in cutoffs:
             past = values[cutoff + 1 - lookback:cutoff + 1]
-            predictions = forecast(past, horizon, method)
+            predictions = _forecast(past, horizon, method)
             future = values[cutoff + 1:cutoff + 1 + horizon]
             for actual, prediction in zip(future, predictions, strict=True):
                 yield abs(actual - prediction)
@@ -143,7 +154,7 @@ def evaluate_by_horizon(
     # Group each cutoff's forecast by repeating slot, keeping cutoff order.
     columns = [[] for _ in range(period)]
     for cutoff in cutoffs:
-        pattern = forecast(values[cutoff + 1 - lookback:cutoff + 1], period, method)
+        pattern = _forecast(values[cutoff + 1 - lookback:cutoff + 1], period, method)
         for column, prediction in zip(columns, pattern, strict=True):
             column.append(prediction)
     rows = []

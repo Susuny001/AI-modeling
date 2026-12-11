@@ -37,6 +37,27 @@ class ReadDailyTests(unittest.TestCase):
 
 
 class DirectForecastTests(unittest.TestCase):
+    def test_rejects_invalid_method_or_horizon(self):
+        with self.assertRaisesRegex(ValueError, "unknown forecasting method: meen7"):
+            forecast([10, 20], 2, "meen7")
+        for horizon in (0, -1):
+            with self.subTest(horizon=horizon), self.assertRaisesRegex(ValueError, "horizon"):
+                forecast([10, 20], horizon, "last")
+
+    def test_method_history_boundaries(self):
+        cases = (
+            ("last", 1, [1, 1]),
+            ("weekday", 7, [1, 2]),
+            ("mean7", 7, [4, 4]),
+            ("weekday-median3", 21, [8, 9]),
+        )
+        for method, days, expected in cases:
+            history = list(range(1, days + 1))
+            with self.subTest(method=method):
+                with self.assertRaisesRegex(ValueError, f"at least {days} daily sales"):
+                    forecast(history[:-1], 2, method)
+                self.assertEqual(forecast(history, 2, method), expected)
+
     def test_weekday_repeats_the_last_seven_sales(self):
         history = list(range(1, 8)) + list(range(11, 18))
         self.assertEqual(forecast(history, 8, "weekday"), [11, 12, 13, 14, 15, 16, 17, 11])
