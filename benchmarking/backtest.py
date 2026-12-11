@@ -93,6 +93,8 @@ def evaluate(
     for offset, row in enumerate(observations):
         if row.day.toordinal() != first_ordinal + offset:
             raise ValueError("observation dates must be consecutive and ascending")
+        if not isfinite(row.value) or row.value < 0:
+            raise ValueError(f"observation for {row.day}: expected a finite, nonnegative value")
         values.append(row.value)
     cutoffs = range(start, end + 1)
     count = len(cutoffs) * horizon

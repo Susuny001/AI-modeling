@@ -3,7 +3,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from benchmarking.backtest import Observation, evaluate, forecast, read_daily
+from benchmarking.backtest import Observation, evaluate, evaluate_by_horizon, forecast, read_daily
 
 
 class ReadDailyTests(unittest.TestCase):
@@ -90,6 +90,17 @@ class EvaluateTests(unittest.TestCase):
             with self.subTest(method=method):
                 with self.assertRaisesRegex(ValueError, "requires 7 observations"):
                     evaluate(self.sales, self.sales[1].day, self.sales[1].day, 1, method=method)
+
+    def test_direct_evaluation_rejects_invalid_sales(self):
+        for evaluator in (evaluate, evaluate_by_horizon):
+            for bad in (-1.0, float("nan"), float("inf"), float("-inf")):
+                for index in (0, 1):
+                    with self.subTest(evaluator=evaluator.__name__, bad=bad, index=index):
+                        rows = self.sales[:]
+                        day = rows[index].day
+                        rows[index] = Observation(day, bad)
+                        with self.assertRaisesRegex(ValueError, f"{day}.*finite, nonnegative"):
+                            evaluator(rows, rows[0].day, rows[0].day, 1)
 
     def test_direct_evaluation_rejects_irregular_dates(self):
         for days in ((1, 3, 4), (1, 1, 2), (2, 1, 3)):
